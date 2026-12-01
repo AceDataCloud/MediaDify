@@ -1,0 +1,178 @@
+app:
+  description: Submit one ACE Music v1.1 song using an existing reference asset ID
+    and its type.
+  icon: 🎵
+  icon_background: '#e0edff'
+  icon_type: emoji
+  mode: workflow
+  name: ACE Music · Create a song with a reference
+  use_icon_as_answer_icon: false
+dependencies:
+- type: marketplace
+  value:
+    marketplace_plugin_unique_identifier: acedatacloud/ace_media:0.2.0@904ef470a425a67f492ebb995f4b7207eefb5bc427d6dbc81075170f86fbacf3
+kind: app
+version: 0.7.0
+workflow:
+  conversation_variables: []
+  environment_variables: []
+  features:
+    file_upload: {}
+    sensitive_word_avoidance:
+      enabled: false
+    text_to_speech:
+      enabled: false
+      language: ''
+      voice: ''
+  graph:
+    edges:
+    - source: start
+      sourceHandle: source
+      target: generate
+      targetHandle: target
+      type: custom
+      zIndex: 0
+      id: start-generate
+      data:
+        sourceType: start
+        targetType: tool
+        isInIteration: false
+        isInLoop: false
+    - source: generate
+      sourceHandle: source
+      target: end
+      targetHandle: target
+      type: custom
+      zIndex: 0
+      id: generate-end
+      data:
+        sourceType: tool
+        targetType: end
+        isInIteration: false
+        isInLoop: false
+    nodes:
+    - data:
+        desc: ''
+        selected: false
+        title: Start
+        type: start
+        variables:
+        - variable: asset_type
+          label: Reference type (match the imported asset)
+          type: select
+          required: true
+          options:
+          - midi
+          - video
+        - variable: asset_id
+          label: Completed reference asset ID
+          type: text-input
+          required: true
+          max_length: 128
+          options: []
+        - variable: prompt
+          label: Song prompt
+          type: text-input
+          required: true
+          max_length: 1000
+          options: []
+      height: 73
+      id: start
+      position:
+        x: 0
+        y: 100
+      positionAbsolute:
+        x: 0
+        y: 100
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        type: tool
+        selected: false
+        provider_id: acedatacloud/ace_media/ace_media
+        provider_type: builtin
+        provider_name: acedatacloud/ace_media/ace_media
+        tool_name: acemusic_generate
+        tool_label: Create song from idea
+        tool_configurations: {}
+        plugin_unique_identifier: acedatacloud/ace_media:0.2.0@904ef470a425a67f492ebb995f4b7207eefb5bc427d6dbc81075170f86fbacf3
+        title: Submit reference song
+        desc: ''
+        version: '1'
+        retry_config:
+          max_retries: 0
+          retry_interval: 0
+          retry_enabled: false
+        tool_parameters:
+          prompt:
+            value:
+            - start
+            - prompt
+            type: variable
+          model:
+            value: acemusic-v1.1
+            type: constant
+          asset_id:
+            value:
+            - start
+            - asset_id
+            type: variable
+          asset_type:
+            value:
+            - start
+            - asset_type
+            type: variable
+        tool_node_version: '2'
+      height: 166
+      id: generate
+      position:
+        x: 300
+        y: 100
+      positionAbsolute:
+        x: 300
+        y: 100
+      selected: false
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    - data:
+        desc: ''
+        outputs:
+        - value_selector:
+          - generate
+          - task_id
+          variable: song_task_id
+          value_type: string
+        - value_selector:
+          - generate
+          - result
+          variable: submission
+          value_type: object
+        selected: true
+        title: Output
+        type: end
+      height: 270
+      id: end
+      position:
+        x: 600
+        y: 100
+      positionAbsolute:
+        x: 600
+        y: 100
+      selected: true
+      sourcePosition: right
+      targetPosition: left
+      type: custom
+      width: 242
+      zIndex: 0
+    viewport:
+      x: 60
+      y: 160
+      zoom: 0.8
+  rag_pipeline_variables: []

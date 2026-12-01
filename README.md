@@ -2,13 +2,13 @@
 
 One **Ace Data Cloud** provider brings **127 native tools across 25 service families** into Dify. It consolidates the existing image, video, music, speech, face and search integrations. Each service keeps its own tool names and controls; one General application API key is configured on the provider.
 
-**Distribution:** source/release packages alone do not establish a Marketplace listing or Verified status. Check the [official Marketplace page](https://marketplace.dify.ai/plugin/acedatacloud/ace_media) for current availability; until accepted, use only your workspace's permitted local-package flow. The official consolidation review determines the transition schedule. No existing plugin is uninstalled, and no existing workflow is changed automatically.
+**Distribution:** Ace Media and Tools 0.2.0 is available in [Dify Marketplace](https://marketplace.dify.ai/plugin/acedatacloud/ace_media).
 
 [Source](https://github.com/AceDataCloud/MediaDify) · [Issues](https://github.com/AceDataCloud/MediaDify/issues) · [Simplified Chinese](readme/README_zh_Hans.md) · dev@acedata.cloud
 
 ## Install and configure
 
-1. Download the `.difypkg` from this repository's release or review artifact. Use **Plugins → Install → Local Package** only where your Dify workspace permits local plugins. A source package does not carry Marketplace verification.
+1. Install **Ace Media and Tools** from [Dify Marketplace](https://marketplace.dify.ai/plugin/acedatacloud/ace_media). For a `.difypkg` from a GitHub Release, use **Plugins → Install → Local Package** where your workspace allows author packages.
 2. Open **Integrations → Tools → Ace Media and Tools**. These are native Tools; chat-model selection remains in the separate Ace Data Cloud model provider.
 3. Sign in at [Ace Data Cloud Applications](https://platform.acedata.cloud/console/applications?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen). Open **General Application**. Copy an authorized existing key or create a dedicated key with an appropriate expiry and usage/API limits.
 4. In the Dify provider credential dialog, paste the **raw API token**, without `Bearer` or quotes. Do not use a platform management token. Restrict who may use the Dify credential.
@@ -70,6 +70,8 @@ The full public media catalog is checked by API operation in addition to existin
 When creation times out before returning a task ID, inspect the original request or task history before resubmitting. Paid submissions are not retried automatically. Completed media links can expire; follow your own retention requirements. Synchronous tools, such as search or face processing, return their result directly.
 
 Reference images, audio and video must be accessible URLs supported by the selected operation. For enabled ACE Music reference types, import a MIDI, image or video from a public HTTPS URL, retrieve your asset, then pair its ID and type when generating a v1.1 song. MP3 track import is a separate operation. Use material and voices you are authorized to process. The plugin passes references to Ace Data Cloud; it does not fetch arbitrary URLs itself. If you supply a callback URL, use a destination you control.
+
+To import an ACE Music example, follow the [reference asset workflow guide](https://github.com/AceDataCloud/MediaDify/blob/main/examples/README.md). It provides separate workflows for first-time submission and repeatable status checks.
 
 ## Consolidation and existing workflows
 
