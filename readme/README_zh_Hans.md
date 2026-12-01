@@ -2,13 +2,13 @@
 
 一个 **Ace Data Cloud** 供应商整合 **25 个服务系列的 127 个当前原生工具**，覆盖图片、视频、音乐、语音、面部处理与搜索。每个服务保留独立工具名和参数，只需在供应商中配置一个通用应用 API Key。
 
-**分发说明：**源码或 Release 包本身不代表已上架或获得 Marketplace Verified。请以[官方市场页面](https://marketplace.dify.ai/plugin/acedatacloud/ace_media)的当前状态为准；正式获准前，只能使用工作区允许的本地插件安装流程。整合和迁移时间由官方审核确定。本仓库不会自动卸载已有插件，也不会改写已有工作流。
+**分发说明：**Ace 媒体与工具 0.2.0 已在 [Dify Marketplace](https://marketplace.dify.ai/plugin/acedatacloud/ace_media)上架。
 
 [源码](https://github.com/AceDataCloud/MediaDify) · [反馈](https://github.com/AceDataCloud/MediaDify/issues) · [English](../README.md) · dev@acedata.cloud
 
 ## 安装与配置
 
-1. 从本仓库 Release 或审核附件下载 `.difypkg`。仅在工作区允许本地插件时，通过 **Plugins → Install → Local Package** 安装。源码安装包不代表官方市场验证。
+1. 在 [Dify Marketplace](https://marketplace.dify.ai/plugin/acedatacloud/ace_media)安装 **Ace 媒体与工具**。如果工作区允许作者包，也可从 GitHub Release 下载 `.difypkg`，通过 **Plugins → Install → Local Package** 安装。
 2. 打开 **Integrations → Tools → Ace 媒体与工具**。这是原生工具供应商；聊天模型选择仍属于独立的 Ace Data Cloud 模型供应商。
 3. 登录 [Ace Data Cloud 我的应用](https://platform.acedata.cloud/console/applications?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen)。打开**通用应用**，复制已有获授权 Key 或创建带有效期、用量与 API 限制的专用 Key。
 4. 在 Dify 供应商凭据窗口粘贴原始 API Token，不加 `Bearer` 或引号，不使用平台管理 Token，并限制谁能使用该凭据。
@@ -68,6 +68,8 @@ Maestro 支持生成、改编、编辑和延长；修改已有作品需要原 `r
 4. 只使用已完成结果。通用工具输出状态、数据、媒体链接和逐项批任务状态；ACE Music 保留原始 `result`，包括部分失败状态及 `response.data[].audio_url` 中可用的音轨。
 
 创建超时且未拿到任务 ID 时，先查原请求和任务历史，再决定是否重提。插件不自动重试付费提交。搜索、面部处理等同步工具直接返回结果。引用素材必须符合所选 API 的可访问 URL 要求；ACE Music 可从公开 HTTPS 地址导入已开放的 MIDI、图片和视频，免费查询本人素材，再将素材 ID 和类型用于 v1.1 灵感创作。MP3 音轨使用独立的音频导入工具。插件把引用地址交给 API，不自行抓取任意 URL；回调地址应由你控制。
+
+可按 [ACE Music 参考素材工作流](https://github.com/AceDataCloud/MediaDify/blob/main/examples/README.md)导入示例。首次提交与重复查询分别使用独立流程。
 
 ## 整合与迁移
 
