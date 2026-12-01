@@ -8,9 +8,9 @@ description:
   human:
     en_US: Analyze or transform faces with the Ace Data Cloud Face Transform API.
     zh_Hans: 通过 Ace Data Cloud 面部转换 API 分析或变换人脸。
-  llm: Analyze or transform faces with the Ace Data Cloud Face Transform API. For
-    asynchronous results, preserve task_id and use the task retrieval tool until completion.
-    A successful submission is not completed output.
+  llm: Analyze or transform faces with the Ace Data Cloud Face Transform API.
+    For asynchronous swaps, keep the original task ID and use the configured callback
+    or Ace Data Cloud request history to check delivery.
 parameters:
 - name: mode
   type: number
@@ -36,16 +36,16 @@ parameters:
     zh_Hans: $t(face_detect_live_image_url)
   llm_description: $t(face_detect_live_image_url)
 - name: face_model_version
-  type: number
+  type: string
   required: false
   form: form
   label:
     en_US: Face Model Version
     zh_Hans: 人脸模型版本
   human_description:
-    en_US: $t(face_detect_live_face_model_version)
-    zh_Hans: $t(face_detect_live_face_model_version)
-  llm_description: $t(face_detect_live_face_model_version)
+    en_US: Face analysis or liveness model version. Liveness accepts the string "3.0".
+    zh_Hans: 人脸分析或活体检测模型版本。活体检测接受字符串 "3.0"。
+  llm_description: Send the string "3.0" for liveness detection.
 - name: need_rotate_detection
   type: number
   required: false
@@ -149,6 +149,18 @@ parameters:
     en_US: $t(face_swap_callback_url)
     zh_Hans: $t(face_swap_callback_url)
   llm_description: $t(face_swap_callback_url)
+- name: async
+  type: boolean
+  required: false
+  default: true
+  form: form
+  label:
+    en_US: Asynchronous Swap
+    zh_Hans: 异步换脸
+  human_description:
+    en_US: For Face Swap only. Keep the existing asynchronous mode or choose false to wait for the response.
+    zh_Hans: 仅用于换脸。可沿用默认的异步模式，或选 false 等待响应。
+  llm_description: Set false for a synchronous Face Swap response.
 - name: source_image_url
   type: string
   required: false
