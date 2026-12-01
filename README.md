@@ -52,6 +52,10 @@ Search by the service name in the Dify tool picker. Existing tool IDs and reques
 
 Model dropdowns and runtime validation are synchronized from each operation's actual public API definition, not a short popular-model list. Image and video models stay in their native tool interfaces. The source synchronization never guesses a model's price or capabilities from its name.
 
+## Face Transform
+
+Use an application key with access to the selected Face API. Liveness detection takes the string `"3.0"` for `face_model_version`. Saved workflows with a numeric model version are converted to the corresponding string. Face Swap uses asynchronous mode by default. Choose `false` on **Asynchronous Swap** to wait for a response. Keep the original task ID if the response is pending. [Face API definitions](https://platform.acedata.cloud/api/v1/services/face-change/?lang=en)
+
 ## Additional video operations
 
 Digital Human and Maestro are fixed service operations, not invented model IDs. Digital Human accepts a source image/video and driving audio, or text with an owned voice ID; its clone-voice tool accepts an authorized voice sample. Deprecated engine/resolution selectors are not exposed as meaningful choices. Dreamina uses the documented `omnihuman-1.5` model at `/dreamina/videos`; Gemini uses `omni-flash` at `/gemini/videos`, with an image required when editing a reference video.

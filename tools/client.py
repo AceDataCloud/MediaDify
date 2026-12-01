@@ -276,7 +276,7 @@ class AceMediaClient:
             and "async" in properties
             and allows_property(endpoint["schema"], "async", values)
         ):
-            body["async"] = True
+            body["async"] = body.get("async", True) if tool == "face_transform" else True
         if "stream" in properties and allows_property(endpoint["schema"], "stream", values):
             body["stream"] = False
         if "response_format" in properties and endpoint.get("media_response"):
@@ -564,6 +564,21 @@ class AceMediaClient:
         }
 
 
+def adapt_parameters_face(
+    tool: str, params: dict[str, Any], endpoint: dict[str, Any]
+) -> dict[str, Any]:
+    if "face_model_version" not in endpoint["properties"]:
+        return params
+    version = params.get("face_model_version")
+    if type(version) is int:
+        params["face_model_version"] = f"{version}.0"
+    elif type(version) is float and math.isfinite(version):
+        params["face_model_version"] = str(version)
+    elif isinstance(version, str) and version.strip() in {"2", "3"}:
+        params["face_model_version"] = f"{version.strip()}.0"
+    return params
+
+
 def adapt_parameters_fish(
     tool: str, params: dict[str, Any], endpoint: dict[str, Any]
 ) -> dict[str, Any]:
@@ -680,6 +695,8 @@ def adapt_parameters_suno(
 
 
 def adapt_parameters(tool: str, params: dict[str, Any], endpoint: dict[str, Any]) -> dict[str, Any]:
+    if endpoint["service"] == "face":
+        return adapt_parameters_face(tool, params, endpoint)
     if endpoint["service"] == "fish":
         return adapt_parameters_fish(tool, params, endpoint)
     if endpoint["service"] == "gpt_image":
