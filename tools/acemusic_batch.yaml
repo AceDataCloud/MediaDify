@@ -24,6 +24,8 @@ output_schema:
   properties:
     result:
       type: object
+      allOf:
+      - type: object
     task_id:
       type: string
 extra:
