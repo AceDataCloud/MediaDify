@@ -695,6 +695,8 @@ def adapt_parameters_suno(
 
 
 def adapt_parameters(tool: str, params: dict[str, Any], endpoint: dict[str, Any]) -> dict[str, Any]:
+    if endpoint["service"] == "minimax":
+        return adapt_parameters_minimax(tool, params)
     if endpoint["service"] == "face":
         return adapt_parameters_face(tool, params, endpoint)
     if endpoint["service"] == "fish":
@@ -711,6 +713,29 @@ def adapt_parameters(tool: str, params: dict[str, Any], endpoint: dict[str, Any]
         return adapt_parameters_seedream(tool, params, endpoint)
     if endpoint["service"] == "suno":
         return adapt_parameters_suno(tool, params, endpoint)
+    return params
+
+
+def adapt_parameters_minimax(tool: str, params: dict[str, Any]) -> dict[str, Any]:
+    if tool == "minimax_list_tasks":
+        if params.get("action") not in (None, "", "retrieve_batch"):
+            raise ValueError(
+                "List Tasks only lists tasks; use the retrieve or delete tool instead."
+            )
+        if params.get("id") not in (None, ""):
+            raise ValueError("Use the retrieve tool to query one task ID.")
+    if tool == "minimax_delete_task":
+        if params.get("action") not in (None, "", "delete"):
+            raise ValueError("Delete Task only deletes one task.")
+        task_id = params.get("id")
+        if not isinstance(task_id, str) or not task_id.strip():
+            raise ValueError("A single task ID is required for deletion.")
+        if any(
+            params.get(name) not in (None, "", [])
+            for name in ("ids", "limit", "offset", "created_at_min", "created_at_max")
+        ):
+            raise ValueError("Delete Task accepts one task ID, not a batch or list filters.")
+        params = {**params, "id": task_id.strip()}
     return params
 
 
@@ -795,10 +820,32 @@ def finalize_payload_kling(
 def finalize_payload_minimax(
     tool: str, body: dict[str, Any], values: dict[str, Any], endpoint: dict[str, Any]
 ) -> dict[str, Any]:
-    if endpoint["path"] == "/minimax/videos" and body.get("resolution") == "480P":
-        raise ValueError(
-            "The verified MiniMax H3 service supports 768P and 2K; choose one of those resolutions."
-        )
+    if endpoint["path"] == "/minimax/videos":
+        if body.get("resolution") == "480P":
+            raise ValueError(
+                "The verified MiniMax H3 service supports 768P and 2K; choose one of those resolutions."
+            )
+        content = body.get("content")
+        if isinstance(content, list) and not any(
+            isinstance(item, dict)
+            and item.get("type") == "text"
+            and isinstance(item.get("text"), str)
+            and item["text"].strip()
+            for item in content
+        ):
+            raise ValueError("Content must include a non-empty text prompt.")
+        if isinstance(content, list):
+            roles = {
+                item.get("role") or ("first_frame" if item.get("type") == "image_url" else None)
+                for item in content
+                if isinstance(item, dict)
+            }
+            has_frame = bool(roles & {"first_frame", "last_frame"})
+            has_reference = bool(roles & {"reference_image", "reference_video", "reference_audio"})
+            if has_frame and has_reference:
+                raise ValueError("Frame images cannot be mixed with reference media.")
+            if not has_frame and not has_reference and body.get("ratio") in (None, "adaptive"):
+                raise ValueError("Text-to-video requires a non-adaptive aspect ratio.")
     return body
 
 

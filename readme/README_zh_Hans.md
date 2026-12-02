@@ -61,6 +61,10 @@ Maestro 支持生成、改编、编辑和延长；修改已有作品需要原 `r
 
 同步还会按 API 操作核对完整公开媒体目录；出现没有适配器的新操作时会失败并要求审核。标准 OpenAI 语音合成、转写和 Embedding 由配套模型供应商源码承载；源码覆盖不代表它已在市场发布。
 
+## MiniMax 任务工具
+
+**List Tasks** 只读列出任务，使用 `retrieve_batch`。查询单个任务请用 **Retrieve Task**；删除请用 **Delete Task**，并填写一个任务 ID 和明确确认。旧工作流若用 List Tasks 的动作选择器查询或删除，请改用对应的专用工具。生成内容必须包含非空文本；首尾帧不能与参考素材混用。
+
 ## Tripo 3D
 
 三个 Tripo 原生工具包括单次文本、单图或多视图生成，以及按任务 ID 或 Trace ID 查询原任务。批量查询按输入顺序返回。完成结果提供模型文件、格式、可选预览和资产列表，也能读回已存在的模型处理或动画任务。[Tripo API](https://docs.acedata.cloud/openapi/tripo.json)
