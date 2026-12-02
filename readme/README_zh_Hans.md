@@ -2,7 +2,7 @@
 
 一个 **Ace Data Cloud** 供应商整合 **26 个服务系列的 130 个当前原生工具**，覆盖图片、视频、音乐、语音、面部处理与搜索。每个服务保留独立工具名和参数，只需在供应商中配置一个通用应用 API Key。
 
-**分发说明：**Ace 媒体与工具 0.2.1 已在 [Dify Marketplace](https://marketplace.dify.ai/plugin/acedatacloud/ace_media)上架。
+**分发说明：**Ace 媒体与工具的当前上架版本请查看 [Dify Marketplace](https://marketplace.dify.ai/plugin/acedatacloud/ace_media)。
 
 [源码](https://github.com/AceDataCloud/MediaDify) · [反馈](https://github.com/AceDataCloud/MediaDify/issues) · [English](../README.md) · dev@acedata.cloud
 
@@ -10,7 +10,7 @@
 
 1. 在 [Dify Marketplace](https://marketplace.dify.ai/plugin/acedatacloud/ace_media)安装 **Ace 媒体与工具**。如果工作区允许作者包，也可从 GitHub Release 下载 `.difypkg`，通过 **Plugins → Install → Local Package** 安装。
 2. 打开 **Integrations → Tools → Ace 媒体与工具**。这是原生工具供应商；聊天模型选择仍属于独立的 Ace Data Cloud 模型供应商。
-3. 登录 [Ace Data Cloud 我的应用](https://platform.acedata.cloud/console/applications?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen)。打开**通用应用**，复制已有获授权 Key 或创建带有效期、用量与 API 限制的专用 Key。
+3. 登录 [Ace Data Cloud 我的应用](https://platform.acedata.cloud/console/applications?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen)，打开**通用应用**。如果应用卡片还没有密钥，点击 **Create API Key** 创建默认密钥，再复制；如需另建带有效期、用量与 API 限制的密钥，使用 **Manage Keys → Create**。
 4. 在 Dify 供应商凭据窗口粘贴原始 API Token，不加 `Bearer` 或引号，不使用平台管理 Token，并限制谁能使用该凭据。
 5. 保存一次。保存只读 `/v1/models`，不运行生成、面部处理或搜索；Key 必须允许读取该目录。保存成功只证明 Key 可验证，不代表所有服务权限和余额都充足。
 

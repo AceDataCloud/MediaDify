@@ -2,7 +2,7 @@
 
 One **Ace Data Cloud** provider brings **130 native tools across 26 service families** into Dify. It consolidates the existing image, video, music, speech, face and search integrations. Each service keeps its own tool names and controls; one General application API key is configured on the provider.
 
-**Distribution:** Ace Media and Tools 0.2.1 is available in [Dify Marketplace](https://marketplace.dify.ai/plugin/acedatacloud/ace_media).
+**Distribution:** Check [Dify Marketplace](https://marketplace.dify.ai/plugin/acedatacloud/ace_media) for the currently published version of Ace Media and Tools.
 
 [Source](https://github.com/AceDataCloud/MediaDify) · [Issues](https://github.com/AceDataCloud/MediaDify/issues) · [Simplified Chinese](readme/README_zh_Hans.md) · dev@acedata.cloud
 
@@ -10,7 +10,7 @@ One **Ace Data Cloud** provider brings **130 native tools across 26 service fami
 
 1. Install **Ace Media and Tools** from [Dify Marketplace](https://marketplace.dify.ai/plugin/acedatacloud/ace_media). For a `.difypkg` from a GitHub Release, use **Plugins → Install → Local Package** where your workspace allows author packages.
 2. Open **Integrations → Tools → Ace Media and Tools**. These are native Tools; chat-model selection remains in the separate Ace Data Cloud model provider.
-3. Sign in at [Ace Data Cloud Applications](https://platform.acedata.cloud/console/applications?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen). Open **General Application**. Copy an authorized existing key or create a dedicated key with an appropriate expiry and usage/API limits.
+3. Sign in at [Ace Data Cloud Applications](https://platform.acedata.cloud/console/applications?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen) and open **General Application**. If the application card has no key, select **Create API Key** to create its default key, then copy it. To create an additional key with an appropriate expiry and usage/API limits, use **Manage Keys → Create**.
 4. In the Dify provider credential dialog, paste the **raw API token**, without `Bearer` or quotes. Do not use a platform management token. Restrict who may use the Dify credential.
 5. Save once. Saving only reads `/v1/models`; it does not generate media or run face/search tools. The key must be permitted to read that catalog. Saving validates the key, not entitlement or balance for every service.
 
