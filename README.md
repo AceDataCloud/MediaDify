@@ -65,6 +65,10 @@ Maestro supports generate/remix/edit/extend, with the original `ref_task_id` req
 
 The full public media catalog is checked by API operation in addition to existing model lists. New uncovered operations fail the source synchronization for adapter review. Standard OpenAI speech/transcription/embedding interfaces belong to the companion model-provider source; that source-level coverage is not a claim about its current Marketplace release.
 
+## MiniMax task tools
+
+**List Tasks** is read-only and uses `retrieve_batch`. Use **Retrieve Task** for one task, and **Delete Task** only with one task ID and explicit confirmation. Existing workflows that used the List Tasks action selector for retrieval or deletion must switch to the dedicated tool. Generation content requires a non-empty text item; frame inputs cannot be mixed with reference media.
+
 ## Tripo 3D
 
 The three Tripo tools submit one text, single-image or multi-view job and recover the original job by task or trace ID. Batch recovery returns each original reference in input order. Completed 3D outputs include the model file URL, format, preview URL if present, and asset list. The lookup also reads results from existing Tripo processing or animation jobs. [Tripo API documentation](https://docs.acedata.cloud/openapi/tripo.json) · [Dify workflow examples](https://github.com/AceDataCloud/MediaDify/blob/main/examples/README.md)

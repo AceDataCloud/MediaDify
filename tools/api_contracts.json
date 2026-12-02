@@ -8145,13 +8145,8 @@
         "action": {
           "type": "string",
           "enum": [
-            "retrieve",
-            "retrieve_batch",
-            "delete"
+            "retrieve_batch"
           ]
-        },
-        "id": {
-          "type": "string"
         },
         "ids": {
           "type": "array",
@@ -8177,13 +8172,8 @@
       "action": {
         "type": "string",
         "enum": [
-          "retrieve",
-          "retrieve_batch",
-          "delete"
+          "retrieve_batch"
         ]
-      },
-      "id": {
-        "type": "string"
       },
       "ids": {
         "type": "array",
@@ -8205,16 +8195,13 @@
       }
     },
     "parameters": [],
-    "defaults": {
-      "action": "retrieve"
+    "defaults": {},
+    "fixed": {
+      "action": "retrieve_batch"
     },
-    "fixed": {},
     "allow_empty": [],
     "query_actions": [
-      "retrieve",
-      "retrieve_batch",
-      "list",
-      "presets"
+      "retrieve_batch"
     ],
     "media_response": false,
     "service": "minimax",
@@ -8228,35 +8215,20 @@
     "operation": "request",
     "schema": {
       "type": "object",
+      "required": [
+        "action",
+        "id"
+      ],
       "properties": {
         "action": {
           "type": "string",
           "enum": [
-            "retrieve",
-            "retrieve_batch",
             "delete"
           ]
         },
         "id": {
-          "type": "string"
-        },
-        "ids": {
-          "type": "array",
-          "items": {
-            "type": "string"
-          }
-        },
-        "limit": {
-          "type": "integer"
-        },
-        "offset": {
-          "type": "integer"
-        },
-        "created_at_min": {
-          "type": "number"
-        },
-        "created_at_max": {
-          "type": "number"
+          "type": "string",
+          "minLength": 1
         }
       }
     },
@@ -8264,47 +8236,21 @@
       "action": {
         "type": "string",
         "enum": [
-          "retrieve",
-          "retrieve_batch",
           "delete"
         ]
       },
       "id": {
-        "type": "string"
-      },
-      "ids": {
-        "type": "array",
-        "items": {
-          "type": "string"
-        }
-      },
-      "limit": {
-        "type": "integer"
-      },
-      "offset": {
-        "type": "integer"
-      },
-      "created_at_min": {
-        "type": "number"
-      },
-      "created_at_max": {
-        "type": "number"
+        "type": "string",
+        "minLength": 1
       }
     },
     "parameters": [],
-    "defaults": {
-      "action": "delete"
-    },
+    "defaults": {},
     "fixed": {
       "action": "delete"
     },
     "allow_empty": [],
-    "query_actions": [
-      "retrieve",
-      "retrieve_batch",
-      "list",
-      "presets"
-    ],
+    "query_actions": [],
     "media_response": false,
     "destructive": true,
     "service": "minimax",
