@@ -1,0 +1,58 @@
+identity:
+  name: tripo_get_tasks
+  author: acedatacloud
+  label:
+    en_US: Get Original Tasks in Order
+    zh_Hans: 按顺序查询原任务
+description:
+  human:
+    en_US: Read a JSON array of existing Tripo tasks. It preserves input order and
+      explicitly reports unresolved references.
+    zh_Hans: 按顺序查询原任务
+  llm: Read a JSON array of existing Tripo tasks. It preserves input order and explicitly
+    reports unresolved references.
+parameters:
+- name: references
+  type: string
+  required: true
+  label:
+    en_US: Original references as JSON
+    zh_Hans: 原任务引用 JSON
+  human_description:
+    en_US: A JSON array of 1 to 100 task IDs or trace IDs of the selected type.
+    zh_Hans: 原任务引用 JSON
+  llm_description: A JSON array of 1 to 100 task IDs or trace IDs of the selected
+    type.
+  form: llm
+- name: lookup
+  type: select
+  required: true
+  label:
+    en_US: Original reference type
+    zh_Hans: 原任务引用类型
+  human_description:
+    en_US: Original reference type
+    zh_Hans: 原任务引用类型
+  form: form
+  default: id
+  options:
+  - value: id
+    label:
+      en_US: Task ID
+      zh_Hans: 任务 ID
+  - value: trace_id
+    label:
+      en_US: Trace ID
+      zh_Hans: Trace ID
+output_schema:
+  type: object
+  properties:
+    results:
+      type: array
+      items:
+        type: object
+      description: Normalized results in input order. Unresolved references retain
+        their positions.
+extra:
+  python:
+    source: tools/tripo_get_tasks.py

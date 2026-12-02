@@ -7,3 +7,13 @@ Install [Ace Media and Tools 0.2.0](https://marketplace.dify.ai/plugin/acedatacl
 3. [Create a song with the reference](ace-music-reference-song.dify.yml). Provide the completed asset ID, its original asset type and a song prompt. The workflow submits one `acemusic-v1.1` request and returns `song_task_id`. Song creation is a separate paid operation. Use the same task-lookup workflow with `song_task_id` to retrieve the completed song and its audio links.
 
 If a submission times out before a task ID arrives, check request or task history before submitting again. For a previously saved asset, use **Get reference asset** to verify its ID and type, then start with the song workflow. [ACE Music asset documentation](https://github.com/AceDataCloud/ACEMusicAPI/blob/main/assets.md) · [Service and pricing](https://platform.acedata.cloud/services/024e09b4-52cf-5e98-a91a-efedf43104c4)
+
+## Tripo 3D in Ace Media
+
+These examples require Ace Media 0.2.2 and a General Application key with Tripo access.
+
+1. [Generate one Tripo task](tripo-generate-and-query.dify.yml). Submit once and keep the original task ID.
+2. [Read one original task](tripo-recover-original-task.dify.yml). Use the same ID for subsequent lookups. A completed result includes the model URL and format.
+3. [Read multiple original tasks](tripo-recover-original-tasks.dify.yml). Use IDs or trace IDs and check each result in input order.
+
+Use a separate read workflow when checking progress. A new generation can incur a separate charge.
