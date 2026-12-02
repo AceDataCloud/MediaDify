@@ -1,0 +1,112 @@
+identity:
+  name: tripo_generate_model
+  author: acedatacloud
+  label:
+    en_US: Generate Tripo Model
+    zh_Hans: 生成 Tripo 模型
+description:
+  human:
+    en_US: Submit exactly one potentially billable 3D generation and return its task
+      ID. Use a user-supplied prompt, public image or multiple views.
+    zh_Hans: 生成 Tripo 模型
+  llm: Submit exactly one potentially billable 3D generation and return its task ID.
+    Use a user-supplied prompt, public image or multiple views.
+parameters:
+- name: input
+  type: string
+  required: true
+  label:
+    en_US: Prompt or image references
+    zh_Hans: 提示词或参考图
+  human_description:
+    en_US: Text prompt, a public HTTPS PNG or JPEG URL, or a JSON array ordered front,
+      left, back, right. Use null for skipped optional views.
+    zh_Hans: 提示词或参考图
+  llm_description: Text prompt, a public HTTPS PNG or JPEG URL, or a JSON array ordered
+    front, left, back, right. Use null for skipped optional views.
+  form: llm
+- name: input_mode
+  type: select
+  required: true
+  label:
+    en_US: Generation input
+    zh_Hans: 生成输入
+  human_description:
+    en_US: Generation input
+    zh_Hans: 生成输入
+  form: form
+  default: prompt
+  options:
+  - value: prompt
+    label:
+      en_US: Prompt
+      zh_Hans: 提示词
+  - value: image
+    label:
+      en_US: One image
+      zh_Hans: 单图
+  - value: views
+    label:
+      en_US: Multiple views
+      zh_Hans: 多视图
+- name: model
+  type: select
+  required: true
+  label:
+    en_US: Tripo model
+    zh_Hans: Tripo 模型
+  human_description:
+    en_US: Tripo model
+    zh_Hans: Tripo 模型
+  form: form
+  default: v3.1-20260211
+  options:
+  - value: v3.1-20260211
+    label:
+      en_US: v3.1-20260211
+      zh_Hans: v3.1-20260211
+  - value: v3.0-20250812
+    label:
+      en_US: v3.0-20250812
+      zh_Hans: v3.0-20250812
+  - value: v2.5-20250123
+    label:
+      en_US: v2.5-20250123
+      zh_Hans: v2.5-20250123
+  - value: P1-20260311
+    label:
+      en_US: P1-20260311
+      zh_Hans: P1-20260311
+  - value: P2-20260801
+    label:
+      en_US: P2-20260801
+      zh_Hans: P2-20260801
+- name: texture
+  type: select
+  required: true
+  label:
+    en_US: Texture
+    zh_Hans: 纹理
+  human_description:
+    en_US: Texture
+    zh_Hans: 纹理
+  form: form
+  default: standard
+  options:
+  - value: standard
+    label:
+      en_US: Standard
+      zh_Hans: 标准
+  - value: none
+    label:
+      en_US: No texture
+      zh_Hans: 不生成纹理
+output_schema:
+  type: object
+  properties:
+    task_id:
+      type: string
+      description: Task ID for same-task retrieval.
+extra:
+  python:
+    source: tools/tripo_generate_model.py

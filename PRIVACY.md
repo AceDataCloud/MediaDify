@@ -12,7 +12,7 @@ permissions, Allowed APIs, balance and the chosen operation still apply.
 
 When a user invokes a tool, it sends that tool's input and requested parameters:
 text prompts, lyrics, search queries, selected models, reference-image/audio/video
-URLs, task and track IDs, voice references, and callback URLs when supplied.
+URLs, task and track IDs, voice references, and callback URLs when supplied. Tripo generation sends a prompt or reference-image URLs. Original task lookup sends the requested task or trace ID and can return a model file link and preview.
 The API may retrieve user-provided reference URLs as part of the requested
 operation. The plugin does not itself fetch arbitrary reference URLs, run shell
 commands, browse websites or connect to user-selected API hosts.

@@ -1,0 +1,115 @@
+identity:
+  name: tripo_get_task
+  author: acedatacloud
+  label:
+    en_US: Get Original Task
+    zh_Hans: 查询原任务
+description:
+  human:
+    en_US: Read an existing Ace Tripo task by its task UUID or trace ID. Returns status,
+      model and preview URLs, formats, and rig results.
+    zh_Hans: 查询原任务
+  llm: Read an existing Ace Tripo task by its task UUID or trace ID. Returns status,
+    model and preview URLs, formats, and rig results.
+parameters:
+- name: reference
+  type: string
+  required: true
+  label:
+    en_US: Original task or trace ID
+    zh_Hans: 原任务或 Trace ID
+  human_description:
+    en_US: The task UUID or trace ID from the original generation, model or animation
+      operation.
+    zh_Hans: 原任务或 Trace ID
+  llm_description: The task UUID or trace ID from the original generation, model or
+    animation operation.
+  form: llm
+- name: lookup
+  type: select
+  required: true
+  label:
+    en_US: Original reference type
+    zh_Hans: 原任务引用类型
+  human_description:
+    en_US: Original reference type
+    zh_Hans: 原任务引用类型
+  form: form
+  default: id
+  options:
+  - value: id
+    label:
+      en_US: Task ID
+      zh_Hans: 任务 ID
+  - value: trace_id
+    label:
+      en_US: Trace ID
+      zh_Hans: Trace ID
+- name: wait_seconds
+  type: select
+  required: true
+  label:
+    en_US: Wait for the same task
+    zh_Hans: 等待同一任务
+  human_description:
+    en_US: Wait for the same task
+    zh_Hans: 等待同一任务
+  form: form
+  default: '0'
+  options:
+  - value: '0'
+    label:
+      en_US: 0 seconds
+      zh_Hans: 0 秒
+  - value: '10'
+    label:
+      en_US: 10 seconds
+      zh_Hans: 10 秒
+  - value: '20'
+    label:
+      en_US: 20 seconds
+      zh_Hans: 20 秒
+  - value: '30'
+    label:
+      en_US: 30 seconds
+      zh_Hans: 30 秒
+output_schema:
+  type: object
+  properties:
+    status:
+      type: string
+      description: pending, completed, failed or unresolved.
+    reference:
+      type: string
+      description: The original lookup reference.
+    task_id:
+      type: string
+      description: The original task ID.
+    trace_id:
+      type: string
+      description: The original trace ID.
+    model_url:
+      type: string
+      description: HTTPS link to the first model asset.
+    preview_url:
+      type: string
+      description: Optional preview image URL.
+    format:
+      type: string
+      description: The first model format.
+    error_code:
+      type: string
+      description: Sanitized terminal error code.
+    assets:
+      type: array
+      items:
+        type: object
+      description: All original 3D assets.
+    rig_checks:
+      type: array
+      items:
+        type: object
+      description: Rig suitability results from original animation tasks.
+extra:
+  python:
+    source: tools/tripo_get_task.py

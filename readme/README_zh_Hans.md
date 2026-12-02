@@ -1,8 +1,8 @@
 # Dify Ace 媒体与工具
 
-一个 **Ace Data Cloud** 供应商整合 **25 个服务系列的 127 个当前原生工具**，覆盖图片、视频、音乐、语音、面部处理与搜索。每个服务保留独立工具名和参数，只需在供应商中配置一个通用应用 API Key。
+一个 **Ace Data Cloud** 供应商整合 **26 个服务系列的 130 个当前原生工具**，覆盖图片、视频、音乐、语音、面部处理与搜索。每个服务保留独立工具名和参数，只需在供应商中配置一个通用应用 API Key。
 
-**分发说明：**Ace 媒体与工具 0.2.0 已在 [Dify Marketplace](https://marketplace.dify.ai/plugin/acedatacloud/ace_media)上架。
+**分发说明：**Ace 媒体与工具 0.2.1 已在 [Dify Marketplace](https://marketplace.dify.ai/plugin/acedatacloud/ace_media)上架。
 
 [源码](https://github.com/AceDataCloud/MediaDify) · [反馈](https://github.com/AceDataCloud/MediaDify/issues) · [English](../README.md) · dev@acedata.cloud
 
@@ -16,7 +16,7 @@
 
 任务或人设删除工具要求显式确认标志和目标资源 ID，请只允许工作流需要的操作。
 
-使用具有所选服务权限的**通用应用 Key**。启用 Allowed APIs 时，允许工作流涉及的生成/操作接口、同服务任务查询接口，以及只读模型目录。单服务专用 Key 无法覆盖全部 25 个系列。插件免费，API 调用按账号当前价格计费；生成、声音操作、上传和搜索可能分别计费。
+使用具有所选服务权限的**通用应用 Key**。启用 Allowed APIs 时，允许工作流涉及的生成/操作接口、同服务任务查询接口，以及只读模型目录。单服务专用 Key 无法覆盖全部 26 个系列。插件免费，API 调用按账号当前价格计费；生成、声音操作、上传和搜索可能分别计费。
 
 ## 选择服务工具
 
@@ -48,6 +48,7 @@
 | Digital Human | 5 | [Public video API](https://platform.acedata.cloud/api/v1/apis/5ced04db-8d92-4a6b-b988-91423dcc1f02/) |
 | Dreamina OmniHuman 1.5 | 3 | [Public video API](https://platform.acedata.cloud/api/v1/apis/b3880780-678f-4495-bda7-3a1ecf42781c/) |
 | Gemini Omni Flash Video | 3 | [Public video API](https://platform.acedata.cloud/api/v1/apis/d9d2fd18-5b1e-4218-b572-a75cf46f5451/) |
+| Tripo 3D | 3 | [Source adapter](https://github.com/AceDataCloud/TripoDify) |
 | Maestro | 3 | [Public video API](https://platform.acedata.cloud/api/v1/apis/ab512c42-324c-42e6-8d79-49a5042f3548/) |
 
 模型下拉框和运行时校验按具体操作的公开 API 定义同步，不只列热门型号。图片、视频继续使用相应原生工具，模型价格和能力不会根据名称猜测。
@@ -59,6 +60,10 @@ Digital Human 和 Maestro 是固定服务操作，不会伪造为模型 ID。Dig
 Maestro 支持生成、改编、编辑和延长；修改已有作品需要原 `ref_task_id`，每个任务只指定一个输出语言。Digital Human/Maestro 的历史工具查询当前账号的最近任务，不冒充按 ID 数组批量查找；Dreamina/Gemini 的批量工具则明确接收 ID。输入图片/音频回显不算新生成视频；已处理 Dreamina 的 `done` 完成态及 Maestro 的 `output_url` 成片字段。
 
 同步还会按 API 操作核对完整公开媒体目录；出现没有适配器的新操作时会失败并要求审核。标准 OpenAI 语音合成、转写和 Embedding 由配套模型供应商源码承载；源码覆盖不代表它已在市场发布。
+
+## Tripo 3D
+
+三个 Tripo 原生工具包括单次文本、单图或多视图生成，以及按任务 ID 或 Trace ID 查询原任务。批量查询按输入顺序返回。完成结果提供模型文件、格式、可选预览和资产列表，也能读回已存在的模型处理或动画任务。[Tripo API](https://docs.acedata.cloud/openapi/tripo.json)
 
 ## 异步工作流
 

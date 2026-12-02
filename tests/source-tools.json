@@ -342,5 +342,17 @@
     "task_path": "/maestro/tasks",
     "origin": "current_public_api_contract",
     "catalog_kind": "service"
+  },
+  {
+    "service": "tripo",
+    "repository": "https://github.com/AceDataCloud/TripoDify",
+    "tool_names": [
+      "tripo_generate_model",
+      "tripo_get_task",
+      "tripo_get_tasks"
+    ],
+    "old_plugin_id": null,
+    "task_path": "/tripo/tasks",
+    "origin": "accepted_consolidation_intake"
   }
 ]

@@ -103,5 +103,10 @@
     "repository": "https://github.com/AceDataCloud/ACEMusicDify",
     "revision": "4f811d8b9e803556470bf25940e60e53539de6cb",
     "selected_files": 48
+  },
+  {
+    "repository": "https://github.com/AceDataCloud/TripoDify",
+    "revision": "be07ace260713fba2598dc405afc75af9d92ab36",
+    "selected_files": 8
   }
 ]

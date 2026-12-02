@@ -31,7 +31,7 @@ def test_one_provider_keeps_all_original_native_tool_names_and_loads_each_implem
     expected = {name for source in SOURCES for name in source["tool_names"]}
     retired = {row["tool"] for row in json.loads(Path("tests/retired-tools.json").read_text())}
     expected -= retired
-    assert len(expected) == 127 and len(SOURCES) == 25
+    assert len(expected) == 130 and len(SOURCES) == 26
     assert set(actual) == expected
     for name in expected:
         assert registration.get_tool_cls("ace_media", name) is not None
@@ -144,6 +144,10 @@ def test_native_model_options_are_accepted_by_their_runtime_enums():
                 supported = set(
                     json.loads(Path("tools/acemusic_models.json").read_text())["models"]
                 )
+            elif name == "tripo_generate_model":
+                from tools.tripo_contracts import MODELS
+
+                supported = set(MODELS)
             else:
                 schema = ENDPOINTS[name]["properties"].get(parameter["name"], {})
                 if not schema.get("enum"):

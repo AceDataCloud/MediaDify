@@ -5,9 +5,9 @@ identity:
     en_US: Ace Media and Tools
     zh_Hans: Ace 媒体与工具
   description:
-    en_US: One Ace Data Cloud provider for image, video, music, speech, face transformation
-      and search tools.
-    zh_Hans: 用一个 Ace Data Cloud 供应商使用图片、视频、音乐、语音、面部处理与搜索工具。
+    en_US: One Ace Data Cloud provider for image, video, music, speech, face transformation,
+      search and 3D tools.
+    zh_Hans: 用一个 Ace Data Cloud 供应商使用图片、视频、音乐、语音、面部处理、搜索与 3D 工具。
   icon: icon.png
   tags:
   - image
@@ -156,6 +156,9 @@ tools:
 - tools/maestro_list_tasks.yaml
 - tools/digitalhuman_clone_voice.yaml
 - tools/digitalhuman_delete_task.yaml
+- tools/tripo_generate_model.yaml
+- tools/tripo_get_task.yaml
+- tools/tripo_get_tasks.yaml
 extra:
   python:
     source: provider/ace_media.py

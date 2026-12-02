@@ -1,4 +1,4 @@
-version: 0.2.1
+version: 0.2.2
 type: plugin
 author: acedatacloud
 name: ace_media
@@ -6,9 +6,9 @@ label:
   en_US: Ace Media and Tools
   zh_Hans: Ace 媒体与工具
 description:
-  en_US: One Ace Data Cloud provider for image, video, music, speech, face transformation
-    and search tools.
-  zh_Hans: 用一个 Ace Data Cloud 供应商使用图片、视频、音乐、语音、面部处理与搜索工具。
+  en_US: One Ace Data Cloud provider for image, video, music, speech, face transformation,
+    search and 3D tools.
+  zh_Hans: 用一个 Ace Data Cloud 供应商使用图片、视频、音乐、语音、面部处理、搜索与 3D 工具。
 icon: icon.png
 icon_dark: icon.png
 tags:
