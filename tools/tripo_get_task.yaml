@@ -104,11 +104,15 @@ output_schema:
       type: array
       items:
         type: object
+        allOf:
+        - type: object
       description: All original 3D assets.
     rig_checks:
       type: array
       items:
         type: object
+        allOf:
+        - type: object
       description: Rig suitability results from original animation tasks.
 extra:
   python:

@@ -107,6 +107,8 @@ output_schema:
     data: {}
     result:
       type: object
+      allOf:
+      - type: object
 extra:
   python:
     source: tools/hailuo_generate.py

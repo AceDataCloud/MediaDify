@@ -51,6 +51,8 @@ output_schema:
       type: array
       items:
         type: object
+        allOf:
+        - type: object
       description: Normalized results in input order. Unresolved references retain
         their positions.
 extra:

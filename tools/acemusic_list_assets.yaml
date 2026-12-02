@@ -58,6 +58,8 @@ output_schema:
   properties:
     result:
       type: object
+      allOf:
+      - type: object
 extra:
   python:
     source: tools/acemusic_list_assets.py

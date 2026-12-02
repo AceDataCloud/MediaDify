@@ -41,6 +41,8 @@ output_schema:
     data: {}
     result:
       type: object
+      allOf:
+      - type: object
 extra:
   python:
     source: tools/hailuo_tasks_retrieve_batch.py

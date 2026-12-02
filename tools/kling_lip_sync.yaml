@@ -182,6 +182,8 @@ output_schema:
     data: {}
     result:
       type: object
+      allOf:
+      - type: object
 extra:
   python:
     source: tools/kling_lip_sync.py
