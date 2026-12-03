@@ -226,9 +226,9 @@ parameters:
     en_US: Output Format
     zh_Hans: 输出格式
   human_description:
-    en_US: Set output format for this operation.
-    zh_Hans: GPT Image 系列模型的返回格式：`png`、`jpeg` 或 `webp`。
-  llm_description: Set output format for this operation.
+    en_US: PNG, JPEG or WebP; GIF requires a GPT Image 2.6 model.
+    zh_Hans: 输出 PNG、JPEG 或 WebP；GIF 仅支持 GPT Image 2.6 系列。
+  llm_description: GIF requires a GPT Image 2.6 model.
   options:
   - value: png
     label:
@@ -242,6 +242,10 @@ parameters:
     label:
       en_US: webp
       zh_Hans: webp
+  - value: gif
+    label:
+      en_US: gif
+      zh_Hans: gif
 - name: output_compression
   type: number
   required: false
@@ -263,9 +267,10 @@ parameters:
     en_US: Quality
     zh_Hans: 质量
   human_description:
-    en_US: Quality
-    zh_Hans: 图像质量。GPT Image 系列模型支持：`auto`、`high`、`medium`、`low`。
-  llm_description: Quality
+    en_US: xhigh and max require GPT Image 2.5 or 2.6; other choices depend on the
+      model.
+    zh_Hans: 图像质量。`xhigh` 和 `max` 仅支持 GPT Image 2.5/2.6 系列。
+  llm_description: xhigh and max require GPT Image 2.5 or 2.6.
   default: auto
   options:
   - value: auto
@@ -284,6 +289,14 @@ parameters:
     label:
       en_US: low
       zh_Hans: low
+  - value: xhigh
+    label:
+      en_US: xhigh
+      zh_Hans: xhigh
+  - value: max
+    label:
+      en_US: max
+      zh_Hans: max
   - value: standard
     label:
       en_US: standard
@@ -306,6 +319,71 @@ parameters:
       `WIDTHxHEIGHT`。
   llm_description: auto or WIDTHxHEIGHT; valid sizes depend on the model.
   default: 1024x1024
+- name: complexity
+  type: select
+  required: false
+  form: form
+  label:
+    en_US: Composition complexity
+    zh_Hans: 构图复杂度
+  human_description:
+    en_US: GPT Image 2.6 only; omit to use the model default.
+    zh_Hans: 仅支持 GPT Image 2.6；留空使用模型默认值。
+  llm_description: Composition complexity for GPT Image 2.6 only.
+  options:
+  - value: low
+    label:
+      en_US: low
+      zh_Hans: low
+  - value: medium
+    label:
+      en_US: medium
+      zh_Hans: medium
+  - value: high
+    label:
+      en_US: high
+      zh_Hans: high
+- name: frame_count
+  type: number
+  required: false
+  form: form
+  label:
+    en_US: GIF frame count
+    zh_Hans: GIF 帧数
+  human_description:
+    en_US: GIF only, 2–16 frames; omit to use the service default.
+    zh_Hans: 仅 GIF 使用，2–16 帧；留空使用服务默认值。
+  llm_description: GIF frame count, from 2 to 16.
+  min: 2
+  max: 16
+- name: frame_duration_ms
+  type: number
+  required: false
+  form: form
+  label:
+    en_US: GIF frame duration (ms)
+    zh_Hans: GIF 单帧时长（毫秒）
+  human_description:
+    en_US: GIF only, 20–655350 ms; omit to use the service default.
+    zh_Hans: 仅 GIF 使用，20–655350 毫秒；留空使用服务默认值。
+  llm_description: GIF frame duration in milliseconds, from 20 to 655350.
+  min: 20
+  max: 655350
+- name: markup
+  type: string
+  required: false
+  form: form
+  label:
+    en_US: Annotation layer
+    zh_Hans: 标注图层
+  human_description:
+    en_US: GPT Image 2.6 static edits only. Use an HTTPS URL, PNG data URL or JSON
+      object with image_url for a transparent PNG matching the first reference image.
+      Cannot be combined with GIF.
+    zh_Hans: 仅 GPT Image 2.6 静态编辑。填写透明 PNG 的 HTTPS 链接、PNG data URL 或含 image_url 的
+      JSON 对象，尺寸须与第一张参考图一致；不能与 GIF 同用。
+  llm_description: Transparent PNG annotation layer for GPT Image 2.6 static edits;
+    no GIF.
 - name: callback_url
   type: string
   required: false

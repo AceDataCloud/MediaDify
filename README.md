@@ -4,6 +4,8 @@ One **Ace Data Cloud** provider brings **130 native tools across 26 service fami
 
 **Distribution:** Check [Dify Marketplace](https://marketplace.dify.ai/plugin/acedatacloud/ace_media) for the currently published version of Ace Media and Tools.
 
+**GPT Image options in 0.2.6:** 2.5/2.6 models support `xhigh` and `max` quality; 2.6 also supports composition complexity and GIF frame controls. Static 2.6 edits can use a transparent PNG annotation layer matching the first reference image. GIF cannot be combined with annotation, output compression or partial images. Check model access and current pricing before running a workflow.
+
 [Source](https://github.com/AceDataCloud/MediaDify) · [Issues](https://github.com/AceDataCloud/MediaDify/issues) · [Simplified Chinese](readme/README_zh_Hans.md) · dev@acedata.cloud
 
 ## Install and configure
