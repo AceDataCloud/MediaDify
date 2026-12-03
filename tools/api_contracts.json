@@ -2032,7 +2032,8 @@
           "enum": [
             "png",
             "jpeg",
-            "webp"
+            "webp",
+            "gif"
           ],
           "type": "string"
         },
@@ -2055,7 +2056,9 @@
             "medium",
             "low",
             "hd",
-            "standard"
+            "standard",
+            "xhigh",
+            "max"
           ],
           "type": "string"
         },
@@ -2081,6 +2084,24 @@
         },
         "async": {
           "type": "boolean"
+        },
+        "complexity": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "type": "string"
+        },
+        "frame_count": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 16
+        },
+        "frame_duration_ms": {
+          "type": "integer",
+          "minimum": 20,
+          "maximum": 655350
         }
       }
     },
@@ -2146,7 +2167,8 @@
         "enum": [
           "png",
           "jpeg",
-          "webp"
+          "webp",
+          "gif"
         ],
         "type": "string"
       },
@@ -2169,7 +2191,9 @@
           "medium",
           "low",
           "hd",
-          "standard"
+          "standard",
+          "xhigh",
+          "max"
         ],
         "type": "string"
       },
@@ -2195,6 +2219,24 @@
       },
       "async": {
         "type": "boolean"
+      },
+      "complexity": {
+        "enum": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "type": "string"
+      },
+      "frame_count": {
+        "type": "integer",
+        "minimum": 2,
+        "maximum": 16
+      },
+      "frame_duration_ms": {
+        "type": "integer",
+        "minimum": 20,
+        "maximum": 655350
       }
     },
     "parameters": [],
@@ -2296,7 +2338,8 @@
           "enum": [
             "png",
             "jpeg",
-            "webp"
+            "webp",
+            "gif"
           ],
           "type": "string"
         },
@@ -2311,7 +2354,9 @@
             "high",
             "medium",
             "low",
-            "standard"
+            "standard",
+            "xhigh",
+            "max"
           ],
           "type": "string"
         },
@@ -2337,6 +2382,43 @@
         },
         "async": {
           "type": "boolean"
+        },
+        "complexity": {
+          "enum": [
+            "low",
+            "medium",
+            "high"
+          ],
+          "type": "string"
+        },
+        "frame_count": {
+          "type": "integer",
+          "minimum": 2,
+          "maximum": 16
+        },
+        "frame_duration_ms": {
+          "type": "integer",
+          "minimum": 20,
+          "maximum": 655350
+        },
+        "markup": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "object",
+              "required": [
+                "image_url"
+              ],
+              "properties": {
+                "image_url": {
+                  "type": "string"
+                }
+              },
+              "additionalProperties": false
+            }
+          ]
         }
       }
     },
@@ -2413,7 +2495,8 @@
         "enum": [
           "png",
           "jpeg",
-          "webp"
+          "webp",
+          "gif"
         ],
         "type": "string"
       },
@@ -2428,7 +2511,9 @@
           "high",
           "medium",
           "low",
-          "standard"
+          "standard",
+          "xhigh",
+          "max"
         ],
         "type": "string"
       },
@@ -2454,6 +2539,43 @@
       },
       "async": {
         "type": "boolean"
+      },
+      "complexity": {
+        "enum": [
+          "low",
+          "medium",
+          "high"
+        ],
+        "type": "string"
+      },
+      "frame_count": {
+        "type": "integer",
+        "minimum": 2,
+        "maximum": 16
+      },
+      "frame_duration_ms": {
+        "type": "integer",
+        "minimum": 20,
+        "maximum": 655350
+      },
+      "markup": {
+        "oneOf": [
+          {
+            "type": "string"
+          },
+          {
+            "type": "object",
+            "required": [
+              "image_url"
+            ],
+            "properties": {
+              "image_url": {
+                "type": "string"
+              }
+            },
+            "additionalProperties": false
+          }
+        ]
       }
     },
     "parameters": [],

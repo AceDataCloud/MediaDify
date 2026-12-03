@@ -4,6 +4,8 @@
 
 **分发说明：**Ace 媒体与工具的当前上架版本请查看 [Dify Marketplace](https://marketplace.dify.ai/plugin/acedatacloud/ace_media)。
 
+**0.2.6 的 GPT Image 选项：**2.5/2.6 支持 `xhigh`、`max` 画质；2.6 还支持构图复杂度和 GIF 帧参数。2.6 静态编辑可使用与第一张参考图同尺寸的透明 PNG 标注层。GIF 不能与标注、输出压缩或中间预览图同用。运行前请确认模型权限和当前价格。
+
 [源码](https://github.com/AceDataCloud/MediaDify) · [反馈](https://github.com/AceDataCloud/MediaDify/issues) · [English](../README.md) · dev@acedata.cloud
 
 ## 安装与配置

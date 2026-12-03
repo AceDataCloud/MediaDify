@@ -7,7 +7,7 @@ import math
 import re
 import time
 from typing import Any
-from urllib.parse import quote
+from urllib.parse import quote, urlsplit
 
 import requests
 from jsonschema import Draft202012Validator
@@ -768,6 +768,53 @@ def finalize_payload_gpt_image(
 ) -> dict[str, Any]:
     if endpoint["operation"] == "edit" and not body.get("image"):
         raise ValueError("Reference images are required for editing.")
+    if endpoint["operation"] not in {"generate", "edit"}:
+        return body
+
+    model_value = body.get("model")
+    model = model_value if isinstance(model_value, str) else ""
+    is_26 = bool(re.fullmatch(r"gpt-image-2\.6-(flare|sunburst)(:(reverse|official))?", model))
+    is_25_or_26 = bool(
+        re.fullmatch(r"gpt-image-2\.[56]-(flare|sunburst)(:(reverse|official))?", model)
+    )
+    if body.get("quality") in {"xhigh", "max"} and not is_25_or_26:
+        raise ValueError("xhigh and max quality require a GPT Image 2.5 or 2.6 model.")
+    if "complexity" in body and not is_26:
+        raise ValueError("Composition complexity requires a GPT Image 2.6 model.")
+
+    gif = body.get("output_format") == "gif"
+    if gif and not is_26:
+        raise ValueError("GIF output requires a GPT Image 2.6 model.")
+    if gif and ("output_compression" in body or body.get("partial_images", 0) > 0):
+        raise ValueError("GIF cannot be combined with output compression or partial images.")
+    if any(key in body for key in ("frame_count", "frame_duration_ms")) and not gif:
+        raise ValueError("GIF frame options require output_format=gif.")
+
+    if "markup" in body:
+        if not is_26 or gif or values.get("mask") or values.get("prompt_rewriter"):
+            raise ValueError(
+                "Markup requires a static GPT Image 2.6 edit without mask or prompt rewriter."
+            )
+        markup = body["markup"]
+        url = markup.get("image_url") if isinstance(markup, dict) else markup
+        if not isinstance(url, str):
+            raise ValueError("Markup must be an HTTPS URL, PNG data URL or image_url object.")
+        url = url.strip()
+        if url.startswith("data:image/png;base64,"):
+            valid = bool(url.removeprefix("data:image/png;base64,"))
+        else:
+            try:
+                parsed = urlsplit(url)
+                valid = (
+                    parsed.scheme == "https"
+                    and bool(parsed.hostname)
+                    and not (parsed.username or parsed.password)
+                )
+            except ValueError:
+                valid = False
+        if not valid:
+            raise ValueError("Markup must be an HTTPS URL or PNG data URL without credentials.")
+        body["markup"] = {**markup, "image_url": url} if isinstance(markup, dict) else url
     return body
 
 
