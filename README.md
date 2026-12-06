@@ -2,9 +2,9 @@
 
 One **Ace Data Cloud** provider brings **130 native tools across 26 service families** into Dify. It consolidates the existing image, video, music, speech, face and search integrations. Each service keeps its own tool names and controls; one General application API key is configured on the provider.
 
-**GPT Image options:** 2.5/2.6 models support `xhigh` and `max` quality; 2.6 also supports composition complexity and GIF frame controls. Static 2.6 edits can use a transparent PNG annotation layer matching the first reference image. GIF cannot be combined with annotation, output compression or partial images. Check model access and current pricing before running a workflow.
-
 [Source](https://github.com/AceDataCloud/MediaDify) · [Issues](https://github.com/AceDataCloud/MediaDify/issues) · [Simplified Chinese](readme/README_zh_Hans.md) · dev@acedata.cloud
+
+> **Run your first workflow.** Install the plugin and configure your Ace API key. In Studio, import [Create a song](https://raw.githubusercontent.com/AceDataCloud/MediaDify/v0.2.11/examples/ace-music-quickstart.dify.yml) and [Retrieve the task](https://raw.githubusercontent.com/AceDataCloud/MediaDify/v0.2.11/examples/ace-music-task-lookup.dify.yml). Run creation once and look up its `task_id`. Play the links in `task_result.response.data[].audio_url`.
 
 ## 1. Install and authorize
 
@@ -35,6 +35,8 @@ Use a **General Application** key with access to the services you select. If All
 ## Select the service tool
 
 Search for the service in the Dify tool picker. The collection covers **images** (GPT Image, Nano Banana, Qwen Image, Seedream and more), **video and 3D** (Grok Video, Veo, Kling, Wan, MiniMax, Tripo and more), **music and speech** (Suno, ACE Music, Fish Audio and more), or **search and face tools**.
+
+**GPT Image options:** 2.5/2.6 models support `xhigh` and `max` quality; 2.6 also supports composition complexity and GIF frame controls. Static 2.6 edits can use a transparent PNG annotation layer matching the first reference image. GIF cannot be combined with annotation, output compression or partial images. Check model access and current pricing before running a workflow.
 
 | Service | Active native tools | Implementation provenance |
 |---|---:|---|
@@ -89,9 +91,9 @@ The three Tripo tools submit one text, single-image or multi-view job and recove
 
 ## Create and retrieve your first song
 
-In **Studio**, choose **Create App → Import DSL File** and download [the ACE Music song workflow](https://raw.githubusercontent.com/AceDataCloud/MediaDify/main/examples/ace-music-quickstart.dify.yml). Select your credential on **Create song from idea**. The workflow uses `acemusic-v1.1`. Run it once and copy the returned `task_id`.
+In **Studio**, choose **Create App → Import DSL File** and download [the ACE Music song workflow](https://raw.githubusercontent.com/AceDataCloud/MediaDify/v0.2.11/examples/ace-music-quickstart.dify.yml). Select your credential on **Create song from idea**. The workflow uses `acemusic-v1.1`. Run it once and copy the returned `task_id`.
 
-Import [the task lookup workflow](https://raw.githubusercontent.com/AceDataCloud/MediaDify/main/examples/ace-music-task-lookup.dify.yml) and enter that ID. Check `task_result.state` and use audio URLs from `task_result.response.data[].audio_url`. While it is processing, run the lookup again with the original ID. A partially completed job can still return a playable track.
+Import [the task lookup workflow](https://raw.githubusercontent.com/AceDataCloud/MediaDify/v0.2.11/examples/ace-music-task-lookup.dify.yml) and enter that ID. Check `task_result.state` and use audio URLs from `task_result.response.data[].audio_url`. While it is processing, run the lookup again with the original ID. A partially completed job can still return a playable track.
 
 For other asynchronous tools, connect the creation node's `task_id` or trace ID to the matching retrieval tool and use bounded waiting where offered. Synchronous tools such as search return a result directly. If a creation request times out, inspect the original request or task history before submitting again.
 
@@ -139,21 +141,4 @@ The plugin adds no database, analytics or telemetry and does not intentionally l
 | Missing or pending output | Query the original task in the same service and preserve its trace ID. |
 | Model option missing after a new launch | Update to a reviewed package generated from the current public API definitions. |
 
-## Maintenance and validation
-
-The shared transport/task/error handling is implemented once; service-specific parameter adapters and original native tool controls are retained. The included MIT license and source-provenance ledger preserve attribution.
-
-```sh
-python -m pip install -r requirements.txt pytest ruff
-python -m pytest
-ruff check .
-ruff format --check .
-python scripts/sync_models.py --refresh
-python scripts/sync_models.py --check
-python scripts/check_media_coverage.py --refresh
-dify plugin package . -o ../ace_media.difypkg
-```
-
-Tests load the tool definitions through the Dify SDK and cover task handling, request contracts, and model options with offline responses.
-
-The daily source workflow reads only public metadata, regenerates model options and opens a reviewed bot PR when data changes. Deprecated APIs or a retired default stop synchronization for review rather than silently switching models. Official package review and workspace upgrades still apply.
+[Maintainer commands and validation](https://github.com/AceDataCloud/MediaDify/blob/main/CONTRIBUTING.md)
