@@ -12,7 +12,7 @@ One **Ace Data Cloud** provider brings **130 native tools across 26 service fami
 
 1. Install **Ace Media and Tools** from [Dify Marketplace](https://marketplace.dify.ai/plugin/acedatacloud/ace_media). For a `.difypkg` from a GitHub Release, use **Plugins → Install → Local Package** where your workspace allows author packages.
 2. Open **Integrations → Tools → Ace Media and Tools**. These are native Tools; chat-model selection remains in the separate Ace Data Cloud model provider.
-3. Sign in at [Ace Data Cloud Applications](https://platform.acedata.cloud/console/applications?utm_source=opensource&utm_medium=referral&utm_campaign=evergreen) and open **General Application**. If the application card has no key, select **Create API Key** to create its default key, then copy it. To create an additional key with an appropriate expiry and usage/API limits, use **Manage Keys → Create**.
+3. Sign in at [Ace Data Cloud Applications](https://platform.acedata.cloud/console/applications?utm_source=dify&utm_medium=referral&utm_campaign=evergreen) and open **General Application**. If the application card has no key, select **Create API Key** to create its default key, then copy it. To create an additional key with an appropriate expiry and usage/API limits, use **Manage Keys → Create**.
 4. In the Dify provider credential dialog, paste the **raw API token**, without `Bearer` or quotes. Do not use a platform management token. Restrict who may use the Dify credential.
 5. Save once. Saving only reads `/v1/models`; it does not generate media or run face/search tools. The key must be permitted to read that catalog. Saving validates the key, not entitlement or balance for every service.
 
@@ -24,6 +24,8 @@ Use a **General application** key with access to the services you select. If All
 
 Search by the service name in the Dify tool picker. Existing tool IDs and request controls are preserved for the active contracts. The package contains:
 
+Find the tool family you need: **images** (GPT Image, Nano Banana, Qwen Image, Seedream and more), **video and 3D** (Grok Video, Veo, Kling, Wan, MiniMax, Tripo and more), **music and speech** (Suno, ACE Music, Fish Audio and more), or **search and face tools**.
+
 | Service | Active native tools | Implementation provenance |
 |---|---:|---|
 | Face Transform | 1 | [Source adapter](https://github.com/AceDataCloud/FaceDify) |
@@ -31,7 +33,7 @@ Search by the service name in the Dify tool picker. Existing tool IDs and reques
 | Flux | 5 | [Source adapter](https://github.com/AceDataCloud/FluxDify) |
 | GPT Image | 5 | [Source adapter](https://github.com/AceDataCloud/GPTImageDify) |
 | Google Search | 1 | [Source adapter](https://github.com/AceDataCloud/GoogleSearchDify) |
-| Grok | 4 | [Source adapter](https://github.com/AceDataCloud/GrokDify) |
+| Grok Video (3 video tools, 1 legacy chat tool) | 4 | [Source adapter](https://github.com/AceDataCloud/GrokDify) |
 | Hailuo | 3 | [Source adapter](https://github.com/AceDataCloud/HailuoDify) |
 | HappyHorse | 3 | [Source adapter](https://github.com/AceDataCloud/HappyHorseDify) |
 | Kling | 8 | [Source adapter](https://github.com/AceDataCloud/KlingDify) |
@@ -87,6 +89,12 @@ When creation times out before returning a task ID, inspect the original request
 Reference images, audio and video must be accessible URLs supported by the selected operation. For enabled ACE Music reference types, import a MIDI, image or video from a public HTTPS URL, retrieve your asset, then pair its ID and type when generating a v1.1 song. MP3 track import is a separate operation. Use material and voices you are authorized to process. The plugin passes references to Ace Data Cloud; it does not fetch arbitrary URLs itself. If you supply a callback URL, use a destination you control.
 
 To import an ACE Music example, follow the [reference asset workflow guide](https://github.com/AceDataCloud/MediaDify/blob/main/examples/README.md). It provides separate workflows for first-time submission and repeatable status checks.
+
+## Move chat workflows to the Ace Data Cloud model provider
+
+New chat workflows should add a native **LLM** node and use [Ace Data Cloud](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud). Choose the exact Grok model ID. The current Marketplace provider has a limited preset list; use the existing workflow until the required model is available and verified in your workspace.
+
+Keep existing `grok_chat_completions` nodes in place during the transition. The native node returns text or structured output instead of the legacy tool's full `result` and `data` objects. In a copy of the workflow, map downstream text or JSON fields to the LLM node's output. If the flow reads response metadata, uses `response_format`, or relies on explicit tool selection, validate an equivalent workflow before replacing the old node. Video creation and task retrieval continue under the existing tool IDs.
 
 ## Consolidation and existing workflows
 

@@ -4,7 +4,9 @@
 
 一个 **Ace Data Cloud** 供应商整合 **26 个服务系列的 130 个当前原生工具**，覆盖图片、视频、音乐、语音、面部处理与搜索。每个服务保留独立工具名和参数，只需在供应商中配置一个通用应用 API Key。
 
-**分发说明：**Ace 媒体与工具 0.2.1 已在 [Dify Marketplace](https://marketplace.dify.ai/plugin/acedatacloud/ace_media)上架。
+**分发说明：**Ace 媒体与工具的当前上架版本请查看 [Dify Marketplace](https://marketplace.dify.ai/plugin/acedatacloud/ace_media)。
+
+**0.2.6 的 GPT Image 选项：**2.5/2.6 支持 `xhigh`、`max` 画质；2.6 还支持构图复杂度和 GIF 帧参数。2.6 静态编辑可使用与第一张参考图同尺寸的透明 PNG 标注层。GIF 不能与标注、输出压缩或中间预览图同用。运行前请确认模型权限和当前价格。
 
 [源码](https://github.com/AceDataCloud/MediaDify) · [反馈](https://github.com/AceDataCloud/MediaDify/issues) · [English](README.md) · dev@acedata.cloud
 
@@ -12,7 +14,7 @@
 
 1. 在 [Dify Marketplace](https://marketplace.dify.ai/plugin/acedatacloud/ace_media)安装 **Ace 媒体与工具**。如果工作区允许作者包，也可从 GitHub Release 下载 `.difypkg`，通过 **Plugins → Install → Local Package** 安装。
 2. 打开 **Integrations → Tools → Ace 媒体与工具**。这是原生工具供应商；聊天模型选择仍属于独立的 Ace Data Cloud 模型供应商。
-3. 登录 [Ace Data Cloud 我的应用](https://platform.acedata.cloud/console/applications?utm_source=github&utm_medium=referral&utm_campaign=evergreen)。打开**通用应用**，复制已有获授权 Key 或创建带有效期、用量与 API 限制的专用 Key。
+3. 登录 [Ace Data Cloud 我的应用](https://platform.acedata.cloud/console/applications?utm_source=github&utm_medium=referral&utm_campaign=evergreen)，打开**通用应用**。如果应用卡片还没有密钥，点击 **Create API Key** 创建默认密钥，再复制；如需另建带有效期、用量与 API 限制的密钥，使用 **Manage Keys → Create**。
 4. 在 Dify 供应商凭据窗口粘贴原始 API Token，不加 `Bearer` 或引号，不使用平台管理 Token，并限制谁能使用该凭据。
 5. 保存一次。保存只读 `/v1/models`，不运行生成、面部处理或搜索；Key 必须允许读取该目录。保存成功只证明 Key 可验证，不代表所有服务权限和余额都充足。
 
@@ -24,6 +26,8 @@
 
 在工具选择器中搜索服务名，使用原有参数控件。当前包含：
 
+常用入口分为 **图像**（GPT Image、Nano Banana、Qwen Image、Seedream 等）、**视频与 3D**（Grok Video、Veo、Kling、Wan、MiniMax、Tripo 等）、**音乐与语音**（Suno、ACE Music、Fish Audio 等）以及 **搜索与面部处理**。以下清单列出完整覆盖。
+
 | 服务 | 当前原生工具数 | 实现来源 |
 |---|---:|---|
 | Face Transform | 1 | [Source adapter](https://github.com/AceDataCloud/FaceDify) |
@@ -31,7 +35,7 @@
 | Flux | 5 | [Source adapter](https://github.com/AceDataCloud/FluxDify) |
 | GPT Image | 5 | [Source adapter](https://github.com/AceDataCloud/GPTImageDify) |
 | Google Search | 1 | [Source adapter](https://github.com/AceDataCloud/GoogleSearchDify) |
-| Grok | 4 | [Source adapter](https://github.com/AceDataCloud/GrokDify) |
+| Grok Video（3 个视频工具、1 个旧聊天工具） | 4 | [Source adapter](https://github.com/AceDataCloud/GrokDify) |
 | Hailuo | 3 | [Source adapter](https://github.com/AceDataCloud/HailuoDify) |
 | HappyHorse | 3 | [Source adapter](https://github.com/AceDataCloud/HappyHorseDify) |
 | Kling | 8 | [Source adapter](https://github.com/AceDataCloud/KlingDify) |
@@ -47,11 +51,11 @@
 | Veo | 3 | [Source adapter](https://github.com/AceDataCloud/VeoDify) |
 | Wan | 4 | [Source adapter](https://github.com/AceDataCloud/WanDify) |
 | ACE Music | 12 | [Source adapter](https://github.com/AceDataCloud/ACEMusicDify) |
-| Digital Human | 5 | [Public video API](https://platform.acedata.cloud/api/v1/apis/5ced04db-8d92-4a6b-b988-91423dcc1f02/?utm_source=github) |
-| Dreamina OmniHuman 1.5 | 3 | [Public video API](https://platform.acedata.cloud/api/v1/apis/b3880780-678f-4495-bda7-3a1ecf42781c/?utm_source=github) |
-| Gemini Omni Flash Video | 3 | [Public video API](https://platform.acedata.cloud/api/v1/apis/d9d2fd18-5b1e-4218-b572-a75cf46f5451/?utm_source=github) |
+| Digital Human | 5 | [Public video API](https://platform.acedata.cloud/api/v1/apis/5ced04db-8d92-4a6b-b988-91423dcc1f02/) |
+| Dreamina OmniHuman 1.5 | 3 | [Public video API](https://platform.acedata.cloud/api/v1/apis/b3880780-678f-4495-bda7-3a1ecf42781c/) |
+| Gemini Omni Flash Video | 3 | [Public video API](https://platform.acedata.cloud/api/v1/apis/d9d2fd18-5b1e-4218-b572-a75cf46f5451/) |
 | Tripo 3D | 3 | [Source adapter](https://github.com/AceDataCloud/TripoDify) |
-| Maestro | 3 | [Public video API](https://platform.acedata.cloud/api/v1/apis/ab512c42-324c-42e6-8d79-49a5042f3548/?utm_source=github) |
+| Maestro | 3 | [Public video API](https://platform.acedata.cloud/api/v1/apis/ab512c42-324c-42e6-8d79-49a5042f3548/) |
 
 模型下拉框和运行时校验按具体操作的公开 API 定义同步，不只列热门型号。图片、视频继续使用相应原生工具，模型价格和能力不会根据名称猜测。
 
@@ -69,7 +73,7 @@ Maestro 支持生成、改编、编辑和延长；修改已有作品需要原 `r
 
 ## Tripo 3D
 
-三个 Tripo 原生工具包括单次文本、单图或多视图生成，以及按任务 ID 或 Trace ID 查询原任务。批量查询按输入顺序返回。完成结果提供模型文件、格式、可选预览和资产列表，也能读回已存在的模型处理或动画任务。[Tripo API](https://docs.acedata.cloud/openapi/tripo.json?utm_source=github)
+三个 Tripo 原生工具包括单次文本、单图或多视图生成，以及按任务 ID 或 Trace ID 查询原任务。批量查询按输入顺序返回。完成结果提供模型文件、格式、可选预览和资产列表，也能读回已存在的模型处理或动画任务。[Tripo API](https://docs.acedata.cloud/openapi/tripo.json)
 
 ## 异步工作流
 
@@ -81,6 +85,12 @@ Maestro 支持生成、改编、编辑和延长；修改已有作品需要原 `r
 创建超时且未拿到任务 ID 时，先查原请求和任务历史，再决定是否重提。插件不自动重试付费提交。搜索、面部处理等同步工具直接返回结果。引用素材必须符合所选 API 的可访问 URL 要求；ACE Music 可从公开 HTTPS 地址导入已开放的 MIDI、图片和视频，免费查询本人素材，再将素材 ID 和类型用于 v1.1 灵感创作。MP3 音轨使用独立的音频导入工具。插件把引用地址交给 API，不自行抓取任意 URL；回调地址应由你控制。
 
 可按 [ACE Music 参考素材工作流](https://github.com/AceDataCloud/MediaDify/blob/main/examples/README.md)导入示例。首次提交与重复查询分别使用独立流程。
+
+## 将聊天工作流迁移到 Ace Data Cloud 模型供应商
+
+新聊天工作流请添加原生 **LLM** 节点，选择 [Ace Data Cloud](https://marketplace.dify.ai/plugin/acedatacloud/acedatacloud) 和实际需要的 Grok 模型 ID。当前市场版的预设范围有限。所需模型在工作区可选并通过验证前，沿用现有工作流。
+
+过渡期间保留已有的 `grok_chat_completions` 节点。LLM 节点输出文本或结构化结果，旧工具还返回完整的 `result` 和 `data`。请先复制工作流，将下游文本或 JSON 字段绑定到 LLM 结果。若原工作流读取响应元数据、传递 `response_format` 或指定调用某个工具，先验证可用的替代行为再切换。视频生成和任务查询继续使用现有工具 ID。
 
 ## 整合与迁移
 
