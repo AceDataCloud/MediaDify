@@ -28,8 +28,6 @@ Open **Integrations → Tools → Ace Media and Tools** to configure your key. U
 
 ![Copy an existing key or open Manage Keys](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/get-api-key-en.png)
 
-![Create a separate application key](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/create-api-key-en.png)
-
 Task/persona deletion tools require an explicit confirmation flag and the selected resource ID. Enable only the operations your workflow needs.
 
 Use a **General Application** key with access to the services you select. If Allowed APIs are restricted, permit the actual generation/operation endpoints and task-query endpoints used by your workflow, as well as the read-only model catalog. A service-specific key cannot cover all 26 families. API calls use current account pricing; a free plugin does not make generation, voice operations, uploads or search free.
