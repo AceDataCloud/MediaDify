@@ -8,11 +8,21 @@
 
 ## 1. 安装并授权
 
-1. 在 Dify Marketplace 安装 [Ace 媒体与工具](https://marketplace.dify.ai/plugin/acedatacloud/ace_media)。如果工作区允许作者包，也可从 [GitHub Releases](https://github.com/AceDataCloud/MediaDify/releases/latest) 下载 `.difypkg`，通过 **Plugins → Install Plugins → Local Package** 安装。
-2. 打开 **Integrations → Tools → Ace 媒体与工具**。这是原生工具供应商；聊天模型选择仍属于独立的 Ace Data Cloud 模型供应商。
-3. 登录 [Ace Data Cloud 我的应用](https://platform.acedata.cloud/console/applications?utm_source=dify&utm_medium=referral&utm_campaign=evergreen)，打开**通用应用**。若没有这个卡片，点击**初始化通用应用**。如果应用卡片还没有密钥，点击 **Create API Key** 创建默认密钥，再复制；如需另建带有效期、用量与 API 限制的密钥，使用 **Manage Keys → Create**。
-4. 在 Dify 供应商凭据窗口粘贴原始 API Token，不加 `Bearer` 或引号，不使用平台管理 Token，并限制谁能使用该凭据。
-5. 保存一次。保存只读 `/v1/models`，不运行生成、面部处理或搜索；Key 必须允许读取该目录。保存成功只证明 Key 可验证，不代表所有服务权限和余额都充足。
+### 从 Dify Marketplace 安装
+
+在 Dify Marketplace 打开 [Ace 媒体与工具](https://marketplace.dify.ai/plugin/acedatacloud/ace_media)，选择 **Install（安装）** 和目标工作区。
+
+### 本地安装
+
+若工作区允许安装本地包，从 [GitHub Releases](https://github.com/AceDataCloud/MediaDify/releases/latest) 下载 `.difypkg`。在 Dify 选择 **Plugins → Install Plugins → Local Package**，上传下载的文件。
+
+### 配置工具凭据
+
+打开 **Integrations → Tools → Ace 媒体与工具**，按以下步骤保存凭据。聊天模型使用独立的 Ace Data Cloud 模型供应商。
+
+1. 登录 [Ace Data Cloud 我的应用](https://platform.acedata.cloud/console/applications?utm_source=dify&utm_medium=referral&utm_campaign=evergreen)，打开**通用应用**。若没有这个卡片，点击**初始化通用应用**。如果应用卡片还没有密钥，点击 **Create API Key** 创建默认密钥，再复制；如需另建带有效期、用量与 API 限制的密钥，使用 **Manage Keys → Create**。
+2. 在 Dify 供应商凭据窗口粘贴原始 API Token，不加 `Bearer` 或引号，不使用平台管理 Token，并限制谁能使用该凭据。
+3. 保存一次。保存只读 `/v1/models`，不运行生成、面部处理或搜索；Key 必须允许读取该目录。保存成功只证明 Key 可验证，不代表所有服务权限和余额都充足。
 
 ![复制已有 Key 或打开管理密钥](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/get-api-key-en.png)
 
