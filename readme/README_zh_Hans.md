@@ -6,13 +6,17 @@
 
 [源码](https://github.com/AceDataCloud/MediaDify) · [反馈](https://github.com/AceDataCloud/MediaDify/issues) · [English](../README.md) · dev@acedata.cloud
 
-## 安装与配置
+## 1. 安装并授权
 
-1. 在 Dify Marketplace 安装 [Ace 媒体与工具](https://marketplace.dify.ai/plugin/acedatacloud/ace_media)。如果工作区允许作者包，也可从 GitHub Release 下载 `.difypkg`，通过 **Plugins → Install → Local Package** 安装。
+1. 在 Dify Marketplace 安装 [Ace 媒体与工具](https://marketplace.dify.ai/plugin/acedatacloud/ace_media)。如果工作区允许作者包，也可从 [GitHub Releases](https://github.com/AceDataCloud/MediaDify/releases/latest) 下载 `.difypkg`，通过 **Plugins → Install Plugins → Local Package** 安装。
 2. 打开 **Integrations → Tools → Ace 媒体与工具**。这是原生工具供应商；聊天模型选择仍属于独立的 Ace Data Cloud 模型供应商。
-3. 登录 [Ace Data Cloud 我的应用](https://platform.acedata.cloud/console/applications?utm_source=dify&utm_medium=referral&utm_campaign=evergreen)，打开**通用应用**。如果应用卡片还没有密钥，点击 **Create API Key** 创建默认密钥，再复制；如需另建带有效期、用量与 API 限制的密钥，使用 **Manage Keys → Create**。
+3. 登录 [Ace Data Cloud 我的应用](https://platform.acedata.cloud/console/applications?utm_source=dify&utm_medium=referral&utm_campaign=evergreen)，打开**通用应用**。若没有这个卡片，点击**初始化通用应用**。如果应用卡片还没有密钥，点击 **Create API Key** 创建默认密钥，再复制；如需另建带有效期、用量与 API 限制的密钥，使用 **Manage Keys → Create**。
 4. 在 Dify 供应商凭据窗口粘贴原始 API Token，不加 `Bearer` 或引号，不使用平台管理 Token，并限制谁能使用该凭据。
 5. 保存一次。保存只读 `/v1/models`，不运行生成、面部处理或搜索；Key 必须允许读取该目录。保存成功只证明 Key 可验证，不代表所有服务权限和余额都充足。
+
+![复制已有 Key 或打开管理密钥](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/get-api-key-en.png)
+
+![创建独立的应用 Key](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/create-api-key-en.png)
 
 任务或人设删除工具要求显式确认标志和目标资源 ID，请只允许工作流需要的操作。
 
@@ -55,6 +59,10 @@
 
 模型下拉框和运行时校验按具体操作的公开 API 定义同步，不只列热门型号。图片、视频继续使用相应原生工具，模型价格和能力不会根据名称猜测。
 
+## Face Transform
+
+使用有相应 Face API 权限的应用 Key。活体检测的 `face_model_version` 使用字符串 `"3.0"`。已保存工作流里的数字模型版本会转为字符串。换脸默认异步；将 **Asynchronous Swap** 设为 `false` 可等待响应。未完成时请保留原任务 ID。[Face API](https://platform.acedata.cloud/api/v1/services/face-change/?lang=en)
+
 ## 补充视频操作
 
 Digital Human 和 Maestro 是固定服务操作，不会伪造为模型 ID。Digital Human 使用源图片/视频及驱动音频，或文本加自有声音 ID；声音克隆工具只用于获授权样本。已弃用且不影响输出的引擎/分辨率选项不会伪装成有效选择。Dreamina 按公开合同向 `/dreamina/videos` 发送 `omnihuman-1.5`；Gemini 向 `/gemini/videos` 发送 `omni-flash`，引用视频编辑时必须同时提供图片。
@@ -71,16 +79,15 @@ Maestro 支持生成、改编、编辑和延长；修改已有作品需要原 `r
 
 三个 Tripo 原生工具包括单次文本、单图或多视图生成，以及按任务 ID 或 Trace ID 查询原任务。批量查询按输入顺序返回。完成结果提供模型文件、格式、可选预览和资产列表，也能读回已存在的模型处理或动画任务。[Tripo API](https://docs.acedata.cloud/openapi/tripo.json)
 
-## 异步工作流
+## 生成并查询第一首歌
 
-1. 选择对应服务的创建工具，填写有权使用的提示词与参数。
-2. 创建只提交一次，保留返回的 `task_id`/trace ID。请求受理或 `pending` 不代表内容已生成。
-3. 把原任务 ID 绑定到**同一服务**的任务查询工具。仍在处理时继续查询原 ID，或使用支持的有界等待选项；不要重新调用生成来查询进度。
-4. 只使用已完成结果。通用工具输出状态、数据、媒体链接和逐项批任务状态；ACE Music 保留原始 `result`，包括部分失败状态及 `response.data[].audio_url` 中可用的音轨。
+在 **Studio** 选择 **Create App → Import DSL File**，导入[生成歌曲工作流](https://raw.githubusercontent.com/AceDataCloud/MediaDify/main/examples/ace-music-quickstart.dify.yml)。在 **按描述生成歌曲** 节点选择已保存的凭据。示例使用 `acemusic-v1.1`，运行一次后复制输出的 `task_id`。
 
-创建超时且未拿到任务 ID 时，先查原请求和任务历史，再决定是否重提。插件不自动重试付费提交。搜索、面部处理等同步工具直接返回结果。引用素材必须符合所选 API 的可访问 URL 要求；ACE Music 可从公开 HTTPS 地址导入已开放的 MIDI、图片和视频，免费查询本人素材，再将素材 ID 和类型用于 v1.1 灵感创作。MP3 音轨使用独立的音频导入工具。插件把引用地址交给 API，不自行抓取任意 URL；回调地址应由你控制。
+导入[原任务查询工作流](https://raw.githubusercontent.com/AceDataCloud/MediaDify/main/examples/ace-music-task-lookup.dify.yml)，输入上一步的任务 ID。查看 `task_result.state`，从 `task_result.response.data[].audio_url` 打开音频。任务进行中时，只用原 ID 重跑查询；部分成功也可能保留一首可播放音轨。
 
-可按 [ACE Music 参考素材工作流](https://github.com/AceDataCloud/MediaDify/blob/main/examples/README.md)导入示例。首次提交与重复查询分别使用独立流程。
+其他异步操作应将创建节点的 `task_id` 或 Trace ID 绑定到同服务的查询工具，若支持有界等待可按需使用。搜索等同步工具直接返回结果。创建超时且未拿到任务 ID 时，先查请求或任务历史，再决定是否重提。
+
+ACE Music 支持从公网 HTTPS URL 导入已开放的 MIDI、图片或视频素材。待导入完成后，将素材 ID 和类型传给 v1.1 创作工具。导入参考 MP3 使用独立工具。只使用有权处理的素材和声音。[参考素材工作流](https://github.com/AceDataCloud/MediaDify/blob/main/examples/README.md) · [ACE Music 操作指南](https://github.com/AceDataCloud/ACEMusicDify)
 
 ## 将聊天工作流迁移到 Ace Data Cloud 模型供应商
 

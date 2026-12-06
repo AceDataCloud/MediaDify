@@ -7,10 +7,7 @@ app:
   mode: workflow
   name: ACE Music · Create a song with a reference
   use_icon_as_answer_icon: false
-dependencies:
-- type: marketplace
-  value:
-    marketplace_plugin_unique_identifier: acedatacloud/ace_media:0.2.0@904ef470a425a67f492ebb995f4b7207eefb5bc427d6dbc81075170f86fbacf3
+dependencies: []
 kind: app
 version: 0.7.0
 workflow:
@@ -99,7 +96,6 @@ workflow:
         tool_name: acemusic_generate
         tool_label: Create song from idea
         tool_configurations: {}
-        plugin_unique_identifier: acedatacloud/ace_media:0.2.0@904ef470a425a67f492ebb995f4b7207eefb5bc427d6dbc81075170f86fbacf3
         title: Submit reference song
         desc: ''
         version: '1'

@@ -6,17 +6,21 @@ One **Ace Data Cloud** provider brings **130 native tools across 26 service fami
 
 [Source](https://github.com/AceDataCloud/MediaDify) · [Issues](https://github.com/AceDataCloud/MediaDify/issues) · [Simplified Chinese](readme/README_zh_Hans.md) · dev@acedata.cloud
 
-## Install and configure
+## 1. Install and authorize
 
-1. Install [Ace Media and Tools](https://marketplace.dify.ai/plugin/acedatacloud/ace_media) from Dify Marketplace. For a `.difypkg` from a GitHub Release, use **Plugins → Install → Local Package** where your workspace allows author packages.
+1. Install [Ace Media and Tools](https://marketplace.dify.ai/plugin/acedatacloud/ace_media) from Dify Marketplace. For a `.difypkg` from [GitHub Releases](https://github.com/AceDataCloud/MediaDify/releases/latest), use **Plugins → Install Plugins → Local Package** where your workspace allows author packages.
 2. Open **Integrations → Tools → Ace Media and Tools**. These are native Tools; chat-model selection remains in the separate Ace Data Cloud model provider.
-3. Sign in at [Ace Data Cloud Applications](https://platform.acedata.cloud/console/applications?utm_source=dify&utm_medium=referral&utm_campaign=evergreen) and open **General Application**. If the application card has no key, select **Create API Key** to create its default key, then copy it. To create an additional key with an appropriate expiry and usage/API limits, use **Manage Keys → Create**.
+3. Sign in at [Ace Data Cloud Applications](https://platform.acedata.cloud/console/applications?utm_source=dify&utm_medium=referral&utm_campaign=evergreen) and open **General Application**. If it is missing, select **Initialize General Application**. If the application card has no key, select **Create API Key** to create its default key, then copy it. To create an additional key with an appropriate expiry and usage/API limits, use **Manage Keys → Create**.
 4. In the Dify provider credential dialog, paste the **raw API token**, without `Bearer` or quotes. Do not use a platform management token. Restrict who may use the Dify credential.
 5. Save once. Saving only reads `/v1/models`; it does not generate media or run face/search tools. The key must be permitted to read that catalog. Saving validates the key, not entitlement or balance for every service.
 
+![Copy an existing key or open Manage Keys](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/get-api-key-en.png)
+
+![Create a separate application key](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/create-api-key-en.png)
+
 Task/persona deletion tools require an explicit confirmation flag and the selected resource ID. Enable only the operations your workflow needs.
 
-Use a **General application** key with access to the services you select. If Allowed APIs are restricted, permit the actual generation/operation endpoints and task-query endpoints used by your workflow, as well as the read-only model catalog. A service-specific key cannot cover all 26 families. API calls use current account pricing; a free plugin does not make generation, voice operations, uploads or search free.
+Use a **General Application** key with access to the services you select. If Allowed APIs are restricted, permit the actual generation/operation endpoints and task-query endpoints used by your workflow, as well as the read-only model catalog. A service-specific key cannot cover all 26 families. API calls use current account pricing; a free plugin does not make generation, voice operations, uploads or search free.
 
 ## Select the service tool
 
@@ -73,18 +77,17 @@ The full public media catalog is checked by API operation in addition to existin
 
 The three Tripo tools submit one text, single-image or multi-view job and recover the original job by task or trace ID. Batch recovery returns each original reference in input order. Completed 3D outputs include the model file URL, format, preview URL if present, and asset list. The lookup also reads results from existing Tripo processing or animation jobs. [Tripo API documentation](https://docs.acedata.cloud/openapi/tripo.json) · [Dify workflow examples](https://github.com/AceDataCloud/MediaDify/blob/main/examples/README.md)
 
-## A first asynchronous workflow
+## Create and retrieve your first song
 
-1. Add a service's creation tool, such as an ACE Music song tool or Suno audio tool. Supply your own prompt and the parameters appropriate to that action.
-2. Run creation **once**, then keep the returned `task_id`/trace ID. An accepted request or `pending` result is not a completed song, image or video.
-3. Bind that original task ID into the **same service's** task-retrieval tool. If still pending, query it again or use the tool's bounded wait option when available. Do not repeat generation to poll status.
-4. Use completed outputs only. Generic media tools expose status/data/media links and per-item batch states. ACE Music retains its original `result` envelope, including partial failures and any usable tracks in `response.data[].audio_url`.
+In **Studio**, choose **Create App → Import DSL File** and download [the ACE Music song workflow](https://raw.githubusercontent.com/AceDataCloud/MediaDify/main/examples/ace-music-quickstart.dify.yml). Select your credential on **Create song from idea**. The workflow uses `acemusic-v1.1`. Run it once and copy the returned `task_id`.
 
-When creation times out before returning a task ID, inspect the original request or task history before resubmitting. Paid submissions are not retried automatically. Completed media links can expire; follow your own retention requirements. Synchronous tools, such as search or face processing, return their result directly.
+Import [the task lookup workflow](https://raw.githubusercontent.com/AceDataCloud/MediaDify/main/examples/ace-music-task-lookup.dify.yml) and enter that ID. Check `task_result.state` and use audio URLs from `task_result.response.data[].audio_url`. While it is processing, run the lookup again with the original ID. A partially completed job can still return a playable track.
+
+For other asynchronous tools, connect the creation node's `task_id` or trace ID to the matching retrieval tool and use bounded waiting where offered. Synchronous tools such as search return a result directly. If a creation request times out, inspect the original request or task history before submitting again.
 
 Reference images, audio and video must be accessible URLs supported by the selected operation. For enabled ACE Music reference types, import a MIDI, image or video from a public HTTPS URL, retrieve your asset, then pair its ID and type when generating a v1.1 song. MP3 track import is a separate operation. Use material and voices you are authorized to process. The plugin passes references to Ace Data Cloud; it does not fetch arbitrary URLs itself. If you supply a callback URL, use a destination you control.
 
-To import an ACE Music example, follow the [reference asset workflow guide](https://github.com/AceDataCloud/MediaDify/blob/main/examples/README.md). It provides separate workflows for first-time submission and repeatable status checks.
+[Reference workflow guide](https://github.com/AceDataCloud/MediaDify/blob/main/examples/README.md) · [ACE Music instructions](https://github.com/AceDataCloud/ACEMusicDify)
 
 ## Move chat workflows to the Ace Data Cloud model provider
 

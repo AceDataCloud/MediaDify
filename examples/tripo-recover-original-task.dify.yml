@@ -91,7 +91,7 @@ workflow:
           wait_seconds:
             type: constant
             value: '0'
-        tool_label: Read Existing Task by Trace
+        tool_label: Get Original Task
         tool_name: tripo_get_task
         tool_node_version: '2'
         tool_parameters:

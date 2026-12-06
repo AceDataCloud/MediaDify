@@ -1,6 +1,12 @@
-# ACE Music reference assets in Dify
+# ACE Music workflows in Dify
 
 Install the current [Ace Media and Tools](https://marketplace.dify.ai/plugin/acedatacloud/ace_media) release from Dify Marketplace. The ACE Music examples require version 0.2.0 or later. In Dify Studio, choose **Create App → Import DSL File**, import the workflows below, and select your existing authorized General Application credential on the tool node in each draft. Keep your API key in the provider credential field.
+
+## Create your first song
+
+[Download the song workflow](ace-music-quickstart.dify.yml). Run it once, then copy the output `task_id`. Enter that ID in the [task lookup workflow](ace-music-task-lookup.dify.yml). Read the completed audio links in `task_result.response.data[].audio_url`. Run the lookup again while the song is processing.
+
+## Generate with a reference
 
 1. [Import a reference](ace-music-reference-import.dify.yml). Provide a publicly accessible HTTPS URL for a MIDI or MP4 video you are authorized to use. Select `midi` for a MIDI or `video` for an MP4. Run once and save `asset_import_task_id`. Import is a paid operation.
 2. [Check an existing task](ace-music-task-lookup.dify.yml). Set `task_id` to the original `asset_import_task_id` and inspect `task_result`. If the task is still pending, check the same ID again. Once it succeeds, copy `task_result.response.data.id` and `task_result.response.data.type` from the completed response. The asset ID identifies the reusable reference. The import task ID identifies the asynchronous job.

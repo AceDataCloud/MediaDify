@@ -88,7 +88,7 @@ workflow:
           lookup:
             type: constant
             value: trace_id
-        tool_label: Read Existing Tasks by Trace
+        tool_label: Get Original Tasks in Order
         tool_name: tripo_get_tasks
         tool_node_version: '2'
         tool_parameters:

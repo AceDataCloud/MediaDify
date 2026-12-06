@@ -148,7 +148,7 @@ workflow:
           wait_seconds:
             type: constant
             value: '10'
-        tool_label: Read the Same Task
+        tool_label: Get Original Task
         tool_name: tripo_get_task
         tool_node_version: '2'
         tool_parameters:
