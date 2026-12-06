@@ -8,11 +8,21 @@ One **Ace Data Cloud** provider brings **130 native tools across 26 service fami
 
 ## 1. Install and authorize
 
-1. Install [Ace Media and Tools](https://marketplace.dify.ai/plugin/acedatacloud/ace_media) from Dify Marketplace. For a `.difypkg` from [GitHub Releases](https://github.com/AceDataCloud/MediaDify/releases/latest), use **Plugins → Install Plugins → Local Package** where your workspace allows author packages.
-2. Open **Integrations → Tools → Ace Media and Tools**. These are native Tools; chat-model selection remains in the separate Ace Data Cloud model provider.
-3. Sign in at [Ace Data Cloud Applications](https://platform.acedata.cloud/console/applications?utm_source=dify&utm_medium=referral&utm_campaign=evergreen) and open **General Application**. If it is missing, select **Initialize General Application**. If the application card has no key, select **Create API Key** to create its default key, then copy it. To create an additional key with an appropriate expiry and usage/API limits, use **Manage Keys → Create**.
-4. In the Dify provider credential dialog, paste the **raw API token**, without `Bearer` or quotes. Do not use a platform management token. Restrict who may use the Dify credential.
-5. Save once. Saving only reads `/v1/models`; it does not generate media or run face/search tools. The key must be permitted to read that catalog. Saving validates the key, not entitlement or balance for every service.
+### Install from Dify Marketplace
+
+Open [Ace Media and Tools](https://marketplace.dify.ai/plugin/acedatacloud/ace_media) in Dify Marketplace, select **Install**, and choose your workspace.
+
+### Install a local package
+
+If your workspace allows local packages, download the `.difypkg` from [GitHub Releases](https://github.com/AceDataCloud/MediaDify/releases/latest). In Dify, choose **Plugins → Install Plugins → Local Package** and upload the file.
+
+### Configure the tool credential
+
+Open **Integrations → Tools → Ace Media and Tools** to configure your key. Use the separate Ace Data Cloud model provider for chat models.
+
+1. Sign in at [Ace Data Cloud Applications](https://platform.acedata.cloud/console/applications?utm_source=dify&utm_medium=referral&utm_campaign=evergreen) and open **General Application**. If it is missing, select **Initialize General Application**. If the application card has no key, select **Create API Key** to create its default key, then copy it. To create an additional key with an appropriate expiry and usage/API limits, use **Manage Keys → Create**.
+2. In the Dify provider credential dialog, paste the **raw API token**, without `Bearer` or quotes. Do not use a platform management token. Restrict who may use the Dify credential.
+3. Save once. Saving only reads `/v1/models`; it does not generate media or run face/search tools. The key must be permitted to read that catalog. Saving validates the key, not entitlement or balance for every service.
 
 ![Copy an existing key or open Manage Keys](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/get-api-key-en.png)
 
