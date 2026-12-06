@@ -4,9 +4,9 @@
 
 一个 **Ace Data Cloud** 供应商整合 **26 个服务系列的 130 个当前原生工具**，覆盖图片、视频、音乐、语音、面部处理与搜索。每个服务保留独立工具名和参数，只需在供应商中配置一个通用应用 API Key。
 
-**GPT Image 选项：**2.5/2.6 支持 `xhigh`、`max` 画质；2.6 还支持构图复杂度和 GIF 帧参数。2.6 静态编辑可使用与第一张参考图同尺寸的透明 PNG 标注层。GIF 不能与标注、输出压缩或中间预览图同用。运行前请确认模型权限和当前价格。
-
 [源码](https://github.com/AceDataCloud/MediaDify) · [反馈](https://github.com/AceDataCloud/MediaDify/issues) · [English](README.md) · dev@acedata.cloud
+
+> **第一次运行工作流**：安装插件并配置 Ace API Key，然后在 Studio 导入[生成歌曲](https://raw.githubusercontent.com/AceDataCloud/MediaDify/v0.2.11/examples/ace-music-quickstart.dify.yml)和[查询原任务](https://raw.githubusercontent.com/AceDataCloud/MediaDify/v0.2.11/examples/ace-music-task-lookup.dify.yml)。生成只运行一次，按返回的 `task_id` 查询。在 `task_result.response.data[].audio_url` 播放歌曲。
 
 ## 1. 安装并授权
 
@@ -37,6 +37,8 @@
 ## 选择服务工具
 
 在工具选择器中搜索服务名，使用原有参数控件。当前包含：
+
+**GPT Image 选项：**2.5/2.6 支持 `xhigh`、`max` 画质；2.6 还支持构图复杂度和 GIF 帧参数。2.6 静态编辑可使用与第一张参考图同尺寸的透明 PNG 标注层。GIF 不能与标注、输出压缩或中间预览图同用。运行前请确认模型权限和当前价格。
 
 常用入口分为 **图像**（GPT Image、Nano Banana、Qwen Image、Seedream 等）、**视频与 3D**（Grok Video、Veo、Kling、Wan、MiniMax、Tripo 等）、**音乐与语音**（Suno、ACE Music、Fish Audio 等）以及 **搜索与面部处理**。以下清单列出完整覆盖。
 
@@ -93,9 +95,9 @@ Maestro 支持生成、改编、编辑和延长；修改已有作品需要原 `r
 
 ## 生成并查询第一首歌
 
-在 **Studio** 选择 **Create App → Import DSL File**，导入[生成歌曲工作流](https://raw.githubusercontent.com/AceDataCloud/MediaDify/main/examples/ace-music-quickstart.dify.yml)。在 **按描述生成歌曲** 节点选择已保存的凭据。示例使用 `acemusic-v1.1`，运行一次后复制输出的 `task_id`。
+在 **Studio** 选择 **Create App → Import DSL File**，导入[生成歌曲工作流](https://raw.githubusercontent.com/AceDataCloud/MediaDify/v0.2.11/examples/ace-music-quickstart.dify.yml)。在 **按描述生成歌曲** 节点选择已保存的凭据。示例使用 `acemusic-v1.1`，运行一次后复制输出的 `task_id`。
 
-导入[原任务查询工作流](https://raw.githubusercontent.com/AceDataCloud/MediaDify/main/examples/ace-music-task-lookup.dify.yml)，输入上一步的任务 ID。查看 `task_result.state`，从 `task_result.response.data[].audio_url` 打开音频。任务进行中时，只用原 ID 重跑查询；部分成功也可能保留一首可播放音轨。
+导入[原任务查询工作流](https://raw.githubusercontent.com/AceDataCloud/MediaDify/v0.2.11/examples/ace-music-task-lookup.dify.yml)，输入上一步的任务 ID。查看 `task_result.state`，从 `task_result.response.data[].audio_url` 打开音频。任务进行中时，只用原 ID 重跑查询；部分成功也可能保留一首可播放音轨。
 
 其他异步操作应将创建节点的 `task_id` 或 Trace ID 绑定到同服务的查询工具，若支持有界等待可按需使用。搜索等同步工具直接返回结果。创建超时且未拿到任务 ID 时，先查请求或任务历史，再决定是否重提。
 
@@ -138,21 +140,4 @@ ACE Music 支持从公网 HTTPS URL 导入已开放的 MIDI、图片或视频素
 - 429：降低并发、稍后再试；不确定是否受理的创建请求应先核对历史。
 - 结果未完成：继续查询同服务原任务 ID，保留 trace ID。
 
-## 维护和验证
-
-共享网络、任务与错误逻辑只保留一份，服务专用参数适配和工具控件沿用原实现。保留 MIT 许可及源码来源记录。
-
-```sh
-python -m pip install -r requirements.txt pytest ruff
-python -m pytest
-ruff check .
-ruff format --check .
-python scripts/sync_models.py --refresh
-python scripts/sync_models.py --check
-python scripts/check_media_coverage.py --refresh
-dify plugin package . -o ../ace_media.difypkg
-```
-
-测试通过 Dify SDK 加载工具定义，并用离线响应验证任务处理、请求契约和模型选项。
-
-每日源码任务只读公开元数据，更新模型选项并在变化时创建待审核的 Dev bot PR。遇到接口或默认模型弃用会停下交由审核，不自动换模型；市场审核和工作区升级仍须正常完成。
+[维护与测试命令](https://github.com/AceDataCloud/MediaDify/blob/main/CONTRIBUTING.md)
