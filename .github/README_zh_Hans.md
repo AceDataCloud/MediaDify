@@ -28,8 +28,6 @@
 
 ![复制已有 Key 或打开管理密钥](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/get-api-key-en.png)
 
-![创建独立的应用 Key](https://raw.githubusercontent.com/AceDataCloud/SunoDify/8d3d03570e73324220f111f7fe343da0792a8071/_assets/tutorial/create-api-key-en.png)
-
 任务或人设删除工具要求显式确认标志和目标资源 ID，请只允许工作流需要的操作。
 
 使用具有所选服务权限的**通用应用 Key**。启用 Allowed APIs 时，允许工作流涉及的生成/操作接口、同服务任务查询接口，以及只读模型目录。单服务专用 Key 无法覆盖全部 26 个系列。插件免费，API 调用按账号当前价格计费；生成、声音操作、上传和搜索可能分别计费。
