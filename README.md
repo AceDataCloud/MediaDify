@@ -2,15 +2,13 @@
 
 One **Ace Data Cloud** provider brings **130 native tools across 26 service families** into Dify. It consolidates the existing image, video, music, speech, face and search integrations. Each service keeps its own tool names and controls; one General application API key is configured on the provider.
 
-**Distribution:** Check [Dify Marketplace](https://marketplace.dify.ai/plugin/acedatacloud/ace_media) for the currently published version of Ace Media and Tools.
-
-**GPT Image options in 0.2.6:** 2.5/2.6 models support `xhigh` and `max` quality; 2.6 also supports composition complexity and GIF frame controls. Static 2.6 edits can use a transparent PNG annotation layer matching the first reference image. GIF cannot be combined with annotation, output compression or partial images. Check model access and current pricing before running a workflow.
+**GPT Image options:** 2.5/2.6 models support `xhigh` and `max` quality; 2.6 also supports composition complexity and GIF frame controls. Static 2.6 edits can use a transparent PNG annotation layer matching the first reference image. GIF cannot be combined with annotation, output compression or partial images. Check model access and current pricing before running a workflow.
 
 [Source](https://github.com/AceDataCloud/MediaDify) · [Issues](https://github.com/AceDataCloud/MediaDify/issues) · [Simplified Chinese](readme/README_zh_Hans.md) · dev@acedata.cloud
 
 ## Install and configure
 
-1. Install **Ace Media and Tools** from [Dify Marketplace](https://marketplace.dify.ai/plugin/acedatacloud/ace_media). For a `.difypkg` from a GitHub Release, use **Plugins → Install → Local Package** where your workspace allows author packages.
+1. Install [Ace Media and Tools](https://marketplace.dify.ai/plugin/acedatacloud/ace_media) from Dify Marketplace. For a `.difypkg` from a GitHub Release, use **Plugins → Install → Local Package** where your workspace allows author packages.
 2. Open **Integrations → Tools → Ace Media and Tools**. These are native Tools; chat-model selection remains in the separate Ace Data Cloud model provider.
 3. Sign in at [Ace Data Cloud Applications](https://platform.acedata.cloud/console/applications?utm_source=dify&utm_medium=referral&utm_campaign=evergreen) and open **General Application**. If the application card has no key, select **Create API Key** to create its default key, then copy it. To create an additional key with an appropriate expiry and usage/API limits, use **Manage Keys → Create**.
 4. In the Dify provider credential dialog, paste the **raw API token**, without `Bearer` or quotes. Do not use a platform management token. Restrict who may use the Dify credential.
@@ -22,9 +20,7 @@ Use a **General application** key with access to the services you select. If All
 
 ## Select the service tool
 
-Search by the service name in the Dify tool picker. Existing tool IDs and request controls are preserved for the active contracts. The package contains:
-
-Find the tool family you need: **images** (GPT Image, Nano Banana, Qwen Image, Seedream and more), **video and 3D** (Grok Video, Veo, Kling, Wan, MiniMax, Tripo and more), **music and speech** (Suno, ACE Music, Fish Audio and more), or **search and face tools**.
+Search for the service in the Dify tool picker. The collection covers **images** (GPT Image, Nano Banana, Qwen Image, Seedream and more), **video and 3D** (Grok Video, Veo, Kling, Wan, MiniMax, Tripo and more), **music and speech** (Suno, ACE Music, Fish Audio and more), or **search and face tools**.
 
 | Service | Active native tools | Implementation provenance |
 |---|---:|---|
@@ -96,13 +92,9 @@ New chat workflows should add a native **LLM** node and use [Ace Data Cloud](htt
 
 Keep existing `grok_chat_completions` nodes in place during the transition. The native node returns text or structured output instead of the legacy tool's full `result` and `data` objects. In a copy of the workflow, map downstream text or JSON fields to the LLM node's output. If the flow reads response metadata, uses `response_format`, or relies on explicit tool selection, validate an equivalent workflow before replacing the old node. Video creation and task retrieval continue under the existing tool IDs.
 
-## Consolidation and existing workflows
+## Move existing workflows
 
-This package addresses Dify's [Marketplace Curation Policy](https://github.com/langgenius/dify-plugins/blob/main/docs/marketplace-curation-policy.md#3-no-same-author-near-duplicate-plugins) for the existing Ace single-service family. Producer, Hailuo, Luma and ACE Music are included in this consolidation instead of being submitted as four additional near-duplicate plugins.
-
-Installing this plugin does **not** migrate existing workflows. During an approved transition, duplicate a workflow for testing, replace an old provider node with **Ace Media and Tools → the same tool name**, transfer its existing parameter bindings, and select an authorized General application credential. Validate that draft before switching production use. Credential identifiers/provider IDs differ even when the tool ID is retained. Do not rewrite shared workflows or retire old installations in bulk.
-
-The official review will determine the transition schedule. Legacy Marketplace entries have not been removed by this repository. Their eventual retirement or migration requires separate coordination and approval.
+Installing this plugin does **not** migrate existing workflows. Duplicate a workflow to test the migration, replace an old provider node with **Ace Media and Tools → the same tool name**, transfer its existing parameter bindings, and select an authorized General application credential. Validate that draft before switching production use. Credential identifiers/provider IDs differ even when the tool ID is retained. Do not rewrite shared workflows or retire old installations in bulk.
 
 Nine old source tools point to APIs already marked **Deprecated** by the public production service. They are intentionally absent from this new package; no replacement model/endpoint is chosen silently:
 
@@ -146,9 +138,9 @@ ruff format --check .
 python scripts/sync_models.py --refresh
 python scripts/sync_models.py --check
 python scripts/check_media_coverage.py --refresh
-dify plugin package . -o ../ace_media-0.1.3.difypkg
+dify plugin package . -o ../ace_media.difypkg
 ```
 
-The normal test suite loads every tool through the real Dify SDK, replays source request-contract examples, checks original-task and batch behavior, and verifies model/picker/runtime parity. Tests use offline responses; they do not make paid calls. The new consolidated package has not been represented as a fresh Dify Cloud or live paid-generation acceptance. Source/CLI validation and official Marketplace publication are separate steps.
+Tests load the tool definitions through the Dify SDK and cover task handling, request contracts, and model options with offline responses.
 
 The daily source workflow reads only public metadata, regenerates model options and opens a reviewed bot PR when data changes. Deprecated APIs or a retired default stop synchronization for review rather than silently switching models. Official package review and workspace upgrades still apply.
