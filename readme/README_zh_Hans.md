@@ -1,16 +1,14 @@
-# Dify Ace 媒体与工具
+# Ace 媒体与工具 Dify 插件
 
 一个 **Ace Data Cloud** 供应商整合 **26 个服务系列的 130 个当前原生工具**，覆盖图片、视频、音乐、语音、面部处理与搜索。每个服务保留独立工具名和参数，只需在供应商中配置一个通用应用 API Key。
 
-**分发说明：**Ace 媒体与工具的当前上架版本请查看 [Dify Marketplace](https://marketplace.dify.ai/plugin/acedatacloud/ace_media)。
-
-**0.2.6 的 GPT Image 选项：**2.5/2.6 支持 `xhigh`、`max` 画质；2.6 还支持构图复杂度和 GIF 帧参数。2.6 静态编辑可使用与第一张参考图同尺寸的透明 PNG 标注层。GIF 不能与标注、输出压缩或中间预览图同用。运行前请确认模型权限和当前价格。
+**GPT Image 选项：**2.5/2.6 支持 `xhigh`、`max` 画质；2.6 还支持构图复杂度和 GIF 帧参数。2.6 静态编辑可使用与第一张参考图同尺寸的透明 PNG 标注层。GIF 不能与标注、输出压缩或中间预览图同用。运行前请确认模型权限和当前价格。
 
 [源码](https://github.com/AceDataCloud/MediaDify) · [反馈](https://github.com/AceDataCloud/MediaDify/issues) · [English](../README.md) · dev@acedata.cloud
 
 ## 安装与配置
 
-1. 在 [Dify Marketplace](https://marketplace.dify.ai/plugin/acedatacloud/ace_media)安装 **Ace 媒体与工具**。如果工作区允许作者包，也可从 GitHub Release 下载 `.difypkg`，通过 **Plugins → Install → Local Package** 安装。
+1. 在 Dify Marketplace 安装 [Ace 媒体与工具](https://marketplace.dify.ai/plugin/acedatacloud/ace_media)。如果工作区允许作者包，也可从 GitHub Release 下载 `.difypkg`，通过 **Plugins → Install → Local Package** 安装。
 2. 打开 **Integrations → Tools → Ace 媒体与工具**。这是原生工具供应商；聊天模型选择仍属于独立的 Ace Data Cloud 模型供应商。
 3. 登录 [Ace Data Cloud 我的应用](https://platform.acedata.cloud/console/applications?utm_source=dify&utm_medium=referral&utm_campaign=evergreen)，打开**通用应用**。如果应用卡片还没有密钥，点击 **Create API Key** 创建默认密钥，再复制；如需另建带有效期、用量与 API 限制的密钥，使用 **Manage Keys → Create**。
 4. 在 Dify 供应商凭据窗口粘贴原始 API Token，不加 `Bearer` 或引号，不使用平台管理 Token，并限制谁能使用该凭据。
@@ -90,13 +88,9 @@ Maestro 支持生成、改编、编辑和延长；修改已有作品需要原 `r
 
 过渡期间保留已有的 `grok_chat_completions` 节点。LLM 节点输出文本或结构化结果，旧工具还返回完整的 `result` 和 `data`。请先复制工作流，将下游文本或 JSON 字段绑定到 LLM 结果。若原工作流读取响应元数据、传递 `response_format` 或指定调用某个工具，先验证可用的替代行为再切换。视频生成和任务查询继续使用现有工具 ID。
 
-## 整合与迁移
+## 迁移现有工作流
 
-本包按 Dify 的[同作者插件整合规则](https://github.com/langgenius/dify-plugins/blob/main/docs/marketplace-curation-policy.md#3-no-same-author-near-duplicate-plugins)整合既有单服务系列。Producer、Hailuo、Luma、ACE Music 加入同一包，不再作为四个近重复插件单独向市场投稿。
-
-安装本包不会迁移现有工作流。在获得批准的过渡期，先复制工作流用于测试，再把原供应商节点替换为 **Ace 媒体与工具 → 同名工具**，转移参数绑定并选择获授权通用 Key。先验证草稿，再切换生产；即使工具 ID 相同，供应商和凭据标识也不同。不要批量重写共享工作流或卸载旧插件。
-
-过渡时间由官方审核与维护安排确定。本仓库没有移除既有市场条目；实际退役或迁移须另行协调并批准。
+安装本包不会迁移现有工作流。先复制工作流用于测试，再把原供应商节点替换为 **Ace 媒体与工具 → 同名工具**，转移参数绑定并选择获授权通用 Key。先验证草稿，再切换生产；即使工具 ID 相同，供应商和凭据标识也不同。不要批量重写共享工作流或卸载旧插件。
 
 以下 9 个旧源码工具对应的生产公开 API 已标记 **Deprecated**，不再纳入新包；插件不会擅自替换模型或接口：
 
@@ -137,9 +131,9 @@ ruff format --check .
 python scripts/sync_models.py --refresh
 python scripts/sync_models.py --check
 python scripts/check_media_coverage.py --refresh
-dify plugin package . -o ../ace_media-0.1.3.difypkg
+dify plugin package . -o ../ace_media.difypkg
 ```
 
-正常测试会通过真实 Dify SDK 加载全部工具，重放源请求契约并检查任务状态及模型控件一致性。测试使用离线响应，不调用付费服务。没有把新整合包声称为已完成 Dify Cloud 或新付费生成验收。源码/打包验证与官方上架是不同阶段。
+测试通过 Dify SDK 加载工具定义，并用离线响应验证任务处理、请求契约和模型选项。
 
 每日源码任务只读公开元数据，更新模型选项并在变化时创建待审核的 Dev bot PR。遇到接口或默认模型弃用会停下交由审核，不自动换模型；市场审核和工作区升级仍须正常完成。
