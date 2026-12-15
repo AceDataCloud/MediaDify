@@ -34,7 +34,7 @@ parameters:
   human_description:
     en_US: Select a model currently supported by this API. Availability and pricing
       depend on the chosen model.
-    zh_Hans: 用于生成音乐的模型。支持 `chirp-v6`、`chirp-v6-wild` 和 `chirp-v6-mini`；推荐使用 `chirp-v6`。旧模型名称继续兼容。
+    zh_Hans: 用于生成音乐的模型。可选 `chirp-v6.1`、`chirp-v6.1-wild` 或 V6 系列，默认 `chirp-v6`。旧模型名称继续兼容。
   llm_description: Select a model currently supported by this API. Availability and
     pricing depend on the chosen model.
   default: chirp-v6
@@ -51,6 +51,14 @@ parameters:
     label:
       en_US: chirp-v6-mini
       zh_Hans: chirp-v6-mini
+  - value: chirp-v6.1
+    label:
+      en_US: chirp-v6.1
+      zh_Hans: chirp-v6.1
+  - value: chirp-v6.1-wild
+    label:
+      en_US: chirp-v6.1-wild
+      zh_Hans: chirp-v6.1-wild
   - value: chirp-v5-5
     label:
       en_US: chirp-v5-5

@@ -6,6 +6,8 @@ One **Ace Data Cloud** provider brings **130 native tools across 26 service fami
 
 > **Run your first workflow.** Install the plugin and configure your Ace API key. In Studio, import [Create a song](https://raw.githubusercontent.com/AceDataCloud/MediaDify/v0.2.11/examples/ace-music-quickstart.dify.yml) and [Retrieve the task](https://raw.githubusercontent.com/AceDataCloud/MediaDify/v0.2.11/examples/ace-music-task-lookup.dify.yml). Run creation once and look up its `task_id`. Play the links in `task_result.response.data[].audio_url`.
 
+For Suno song generation and model-based project actions, select `chirp-v6.1` or `chirp-v6.1-wild` in the Model field.
+
 ## 1. Install and authorize
 
 ### Install from Dify Marketplace
