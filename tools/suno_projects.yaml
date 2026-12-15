@@ -250,6 +250,14 @@ parameters:
     label:
       en_US: chirp-v6-mini
       zh_Hans: chirp-v6-mini
+  - value: chirp-v6.1
+    label:
+      en_US: chirp-v6.1
+      zh_Hans: chirp-v6.1
+  - value: chirp-v6.1-wild
+    label:
+      en_US: chirp-v6.1-wild
+      zh_Hans: chirp-v6.1-wild
 - name: tags
   type: string
   required: false
